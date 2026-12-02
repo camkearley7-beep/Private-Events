@@ -511,9 +511,9 @@ html.tt-js .tt .hero.is-playing .hero-video { opacity: 1; }
 /* no photo flash before the video: keep the still hidden (dark panel) unless the video can't play or is slow */
 .tt .hero picture { overflow: hidden; }
 .tt .hero.has-video picture { background-color: #141a16; }
-.tt .hero.has-video picture img { opacity: 0; transition: opacity .4s ease; }
-.tt .hero.has-video.show-still picture img { opacity: 1; }
-.tt .hero.has-video.is-playing picture img { opacity: 0; animation: none; }
+/* the still is the video's first frame: same crop, no zoom, so the hand-over is invisible */
+.tt .hero.has-video picture img { animation: none; object-position: 50% 50%; }
+.tt .hero.has-video.is-playing picture img { opacity: 0; }
 .tt .hero.is-playing .aim { display: none; }
 @media (max-width: 860px) {
   .tt .hero-video { inset: 0 0 auto 0; height: 52svh; min-height: 360px; }

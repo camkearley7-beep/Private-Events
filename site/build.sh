@@ -32,8 +32,12 @@ schema_tag = '<script type="application/ld+json">\n' + json.dumps(schema, indent
 css, js = src('tt.css'), src('tt.js')
 header, home, footer = src('header.html'), src('home.html'), src('footer.html')
 # Hero video: paste the Media Library URL of the small H.264 .mp4 here once it's uploaded.
-HERO_MP4 = "https://thebogeyclub.com/wp-content/uploads/2026/11/Website-hero.mp4"
-home = home.replace('    <!--HERO:MP4-->\n', f'    <source src="{HERO_MP4}" type="video/mp4">\n' if HERO_MP4 else '')
+# Web versions (30 fps, no audio, faststart): 1080p for big screens, 720p for phones,
+# and a still of the video's first frame so the switch from still to video is seamless.
+HERO_UP = "https://thebogeyclub.com/wp-content/uploads/2026/12/"
+HERO_MP4, HERO_MP4_MOBILE, HERO_STILL = HERO_UP + "Website-hero-1080.mp4", HERO_UP + "Website-hero-720.mp4", HERO_UP + "Website-hero-still.jpg"
+home = home.replace('    <!--HERO:MP4-->\n', f'    <source src="{HERO_MP4}" type="video/mp4" media="(min-width: 861px)">\n    <source src="{HERO_MP4_MOBILE}" type="video/mp4">\n')
+home = home.replace('{{HERO_STILL}}', HERO_STILL)
 assert '<!--HERO:MP4-->' not in home
 footer = footer.replace('<!--BCH:PRIVACY-->', src('privacy.html').strip())  # slide-out privacy policy, on every page
 # slide-out FAQs (from src/faq.json), on every page

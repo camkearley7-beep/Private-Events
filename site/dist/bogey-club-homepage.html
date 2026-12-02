@@ -520,9 +520,9 @@ html.tt-js .tt .hero.is-playing .hero-video { opacity: 1; }
 /* no photo flash before the video: keep the still hidden (dark panel) unless the video can't play or is slow */
 .tt .hero picture { overflow: hidden; }
 .tt .hero.has-video picture { background-color: #141a16; }
-.tt .hero.has-video picture img { opacity: 0; transition: opacity .4s ease; }
-.tt .hero.has-video.show-still picture img { opacity: 1; }
-.tt .hero.has-video.is-playing picture img { opacity: 0; animation: none; }
+/* the still is the video's first frame: same crop, no zoom, so the hand-over is invisible */
+.tt .hero.has-video picture img { animation: none; object-position: 50% 50%; }
+.tt .hero.has-video.is-playing picture img { opacity: 0; }
 .tt .hero.is-playing .aim { display: none; }
 @media (max-width: 860px) {
   .tt .hero-video { inset: 0 0 auto 0; height: 52svh; min-height: 360px; }
@@ -1427,13 +1427,14 @@ html.tt-drawer-on .tt .tt-drawer { transform: none; }
 
 <!-- 1. HERO -->
 <section class="hero has-video" aria-labelledby="tt-h1">
-  <!-- Fallback still: hidden while the video loads; shown only if the video can't play (reduced motion, blocked, error) or is slow. -->
+  <!-- Still = the video's first frame, so it shows instantly and the video takes over seamlessly; it stays if the video can't play. -->
   <picture>
-    <img src="https://thebogeyclub.com/wp-content/uploads/2026/08/Main-Area.png" fetchpriority="high" decoding="async" alt="Inside The Bogey Club, a golf simulator sports bar in Newmarket">
+    <img src="https://thebogeyclub.com/wp-content/uploads/2026/12/Website-hero-still.jpg" fetchpriority="high" decoding="async" alt="A golf ball on the tee on a Golfzon simulator hitting mat at The Bogey Club in Newmarket">
   </picture>
-  <!-- Hero video. Small H.264 .mp4 (set HERO_MP4 in build.sh). -->
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture>
-    <source src="https://thebogeyclub.com/wp-content/uploads/2026/11/Website-hero.mp4" type="video/mp4">
+  <!-- Hero video: 1080p on big screens, 720p on phones (URLs in build.sh). -->
+  <video class="hero-video" poster="https://thebogeyclub.com/wp-content/uploads/2026/12/Website-hero-still.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+    <source src="https://thebogeyclub.com/wp-content/uploads/2026/12/Website-hero-1080.mp4" type="video/mp4" media="(min-width: 861px)">
+    <source src="https://thebogeyclub.com/wp-content/uploads/2026/12/Website-hero-720.mp4" type="video/mp4">
   </video>
   <div class="hero-copy">
     <div>

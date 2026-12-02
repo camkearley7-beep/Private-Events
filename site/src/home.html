@@ -7,12 +7,12 @@
 
 <!-- 1. HERO -->
 <section class="hero has-video" aria-labelledby="tt-h1">
-  <!-- Fallback still: hidden while the video loads; shown only if the video can't play (reduced motion, blocked, error) or is slow. -->
+  <!-- Still = the video's first frame, so it shows instantly and the video takes over seamlessly; it stays if the video can't play. -->
   <picture>
-    <img src="https://thebogeyclub.com/wp-content/uploads/2026/08/Main-Area.png" fetchpriority="high" decoding="async" alt="Inside The Bogey Club, a golf simulator sports bar in Newmarket">
+    <img src="{{HERO_STILL}}" fetchpriority="high" decoding="async" alt="A golf ball on the tee on a Golfzon simulator hitting mat at The Bogey Club in Newmarket">
   </picture>
-  <!-- Hero video. Small H.264 .mp4 (set HERO_MP4 in build.sh). -->
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+  <!-- Hero video: 1080p on big screens, 720p on phones (URLs in build.sh). -->
+  <video class="hero-video" poster="{{HERO_STILL}}" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture>
     <!--HERO:MP4-->
   </video>
   <div class="hero-copy">
