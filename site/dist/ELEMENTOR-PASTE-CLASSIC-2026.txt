@@ -682,6 +682,8 @@
     <a href="mailto:golf@thebogeyclub.com">Contact</a>
     <a href="https://thebogeyclub.com/cancellation-policy/">Cancellation Policy</a>
     <a href="https://thebogeyclub.com/#tt-privacy">Privacy Policy</a>
+    <a href="https://www.instagram.com/the.bogeyclub/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=100087776086796" target="_blank" rel="noopener">Facebook</a>
   </div>
   <address class="footer-nap"><b>The Bogey Club</b><br>17705 Leslie Street, Unit 5, Newmarket, ON L3Y 3E3, Canada<br><a href="tel:+19052354653">(905) 235-4653</a><br>Bar and staffed bays: 9:00 am to 12:00 am daily<br>Automated bays: open 24/7 (booked online)</address>
   <div class="footer-copy">&copy; 2026 The Bogey Club. All Rights Reserved.</div>

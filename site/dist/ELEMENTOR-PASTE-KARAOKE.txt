@@ -1595,6 +1595,7 @@ html:not(.bk-fonts) #bk-hero .bk-bgword, html:not(.bk-fonts) #bk-hero .bk-beams 
 </style>
 <address><b>The Bogey Club</b>17705 Leslie Street, Unit 5, Newmarket, ON L3Y 3E3, Canada<br><a href="tel:+19052354653">(905) 235-4653</a></address>
 <p>Bar and staffed bays: 9:00 am to 12:00 am daily<br>Automated bays: open 24/7 (booked online)</p>
+<p><a href="https://www.instagram.com/the.bogeyclub/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=100087776086796" target="_blank" rel="noopener">Facebook</a></p>
 </footer>
 <script type="application/ld+json">
 {
