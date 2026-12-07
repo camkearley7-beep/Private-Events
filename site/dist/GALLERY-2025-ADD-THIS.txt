@@ -1,0 +1,62 @@
+<footer class="bc-nap" aria-label="The Bogey Club location and hours">
+<style>
+.bc-nap { background: #233E31; color: rgba(255,255,255,.82); padding: 44px 20px 48px; text-align: center; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.65; }
+.bc-nap address { font-style: normal; margin: 0; }
+.bc-nap b { display: block; color: #fff; font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+.bc-nap a { color: #D7C9A4; text-decoration: underline; text-underline-offset: 3px; }
+.bc-nap p { margin: 12px 0 0; color: rgba(255,255,255,.82); }
+@media (max-width: 860px) { .bc-nap { padding-bottom: 110px; } }
+</style>
+<address><b>The Bogey Club</b>17705 Leslie Street, Unit 5, Newmarket, ON L3Y 3E3, Canada<br><a href="tel:+19052354653">(905) 235-4653</a></address>
+<p>Bar and staffed bays: 9:00 am to 12:00 am daily<br>Automated bays: open 24/7 (booked online)</p>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "SportsActivityLocation",
+    "BarOrPub"
+  ],
+  "@id": "https://thebogeyclub.com/#business",
+  "name": "The Bogey Club",
+  "url": "https://thebogeyclub.com/",
+  "telephone": "+1-905-235-4653",
+  "description": "Indoor golf and golf simulator bar in Newmarket, Ontario, minutes from Aurora and East Gwillimbury: 4 Golfzon simulators, a licensed bar, karaoke and an upstairs private event space. The bar and staffed bays are open 9:00 am to 12:00 am daily, and 2 automated bays are open 24/7 (booked online). From $49.99 per bay per hour.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "17705 Leslie Street, Unit 5",
+    "addressLocality": "Newmarket",
+    "addressRegion": "ON",
+    "postalCode": "L3Y 3E3",
+    "addressCountry": "CA"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 44.0710029,
+    "longitude": -79.4322204
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "09:00",
+      "closes": "23:59"
+    }
+  ],
+  "priceRange": "$$",
+  "hasMap": "https://maps.google.com/maps?cid=12836280633204398024",
+  "image": "https://thebogeyclub.com/wp-content/uploads/2026/08/Main-Area.png",
+  "sameAs": [
+    "https://www.instagram.com/the.bogeyclub/",
+    "https://maps.google.com/maps?cid=12836280633204398024"
+  ]
+}
+</script>

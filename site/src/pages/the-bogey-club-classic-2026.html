@@ -1,0 +1,754 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+#bcc-elementor-page .hero-slide-bondhead-group{
+  background-position:center 75% !important;
+}
+
+#bcc-elementor-page *,#bcc-elementor-page *::before,#bcc-elementor-page *::after{box-sizing:border-box}
+
+#bcc-elementor-page{position:relative;width:100%;margin:0;padding:0;background:var(--white);color:var(--text-dark);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased;isolation:isolate}
+#bcc-elementor-page img{max-width:none;border:0}
+#bcc-elementor-page button,#bcc-elementor-page input,#bcc-elementor-page select,#bcc-elementor-page textarea{font:inherit}
+#bcc-elementor-page{
+  --white:#FFFFFF; --off-white:#F5F9F4; --sage-faint:#EDF4EA; --sage-light:#D8EDD1;
+  --green-deep:#1A4731; --green-rich:#2A6B45; --green-mid:#3D8F5F; --green-bright:#52A870; --green-pale:#EAF4E6;
+  --text-dark:#0D2118; --text-body:#2C4A37; --text-muted:#6B8B74;
+  --border:rgba(26,71,49,0.12); --border-mid:rgba(26,71,49,0.22);
+  --gold:#A67C2E; --gold-light:#C49A3C;
+}
+#bcc-elementor-page{scroll-behavior:smooth;background:var(--white);color:var(--text-dark);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+#bcc-elementor-page nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  background:rgba(255,255,255,.72);
+  border-bottom:1px solid rgba(255,255,255,.45);
+  backdrop-filter:blur(14px);
+}
+
+#bcc-elementor-page .nav-main{
+  padding:10px 18px;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:18px;
+  min-height:64px;
+}
+
+#bcc-elementor-page .nav-logo{
+  display:flex;
+  align-items:center;
+  justify-self:start;
+  margin-right:0;
+  flex-shrink:0;
+}
+#bcc-elementor-page .nav-logo::before{content:'';display:block;width:136px;height:34px;background:url('https://thebogeyclub.com/wp-content/uploads/2026/04/3.png') left center / contain no-repeat}
+#bcc-elementor-page .nav-logo img{display:none}
+
+#bcc-elementor-page .nav-inline-details{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:nowrap;
+  white-space:nowrap;
+  min-width:0;
+  overflow:hidden;
+}
+
+#bcc-elementor-page .nav-cta{background:var(--white);color:var(--green-deep);font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:10px 22px;text-decoration:none;transition:all .2s;white-space:nowrap;box-shadow:0 10px 24px rgba(13,33,24,.12)}
+#bcc-elementor-page .nav-cta:hover{background:var(--sage-light);transform:translateY(-1px)}
+#bcc-elementor-page .nav-details{display:none}
+#bcc-elementor-page .nav-detail-item{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+#bcc-elementor-page .nav-detail-label{color:var(--green-rich);font-weight:700;letter-spacing:2.5px;font-size:10px}
+#bcc-elementor-page .nav-detail-value{color:var(--text-dark);font-weight:500;font-family:'Playfair Display',serif;font-style:italic;font-size:13px;letter-spacing:.5px;text-transform:none}
+
+#bcc-elementor-page .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;position:relative;padding:180px 24px 110px;overflow:hidden}
+#bcc-elementor-page .hero-slideshow{position:absolute;inset:0;z-index:0}
+#bcc-elementor-page .hero-slide{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;background-position:center center;opacity:0;transition:opacity 1s ease}
+#bcc-elementor-page .hero-slide.active{opacity:1}
+#bcc-elementor-page .hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at center 62%,rgba(0,0,0,.22) 0%,rgba(0,0,0,.08) 26%,rgba(0,0,0,0) 52%),linear-gradient(to bottom,rgba(0,0,0,.08) 0%,rgba(0,0,0,.12) 32%,rgba(0,0,0,.58) 100%)}
+#bcc-elementor-page .hero-grain{position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");background-size:300px;opacity:.3}
+#bcc-elementor-page .hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.38);padding:8px 22px;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.96);font-weight:600;margin-bottom:36px;position:relative;animation:fadeUp .8s ease .1s both;background:rgba(13,33,24,.28);box-shadow:0 18px 38px rgba(0,0,0,.22);backdrop-filter:blur(8px)}
+#bcc-elementor-page .hero-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--green-bright);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+#bcc-elementor-page .hero-logo-wrap{
+  margin-bottom:8px;
+  animation:bccFadeUp .8s ease .2s both;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  left:0;
+  transform:none;
+}
+#bcc-elementor-page .hero-classic-logo{
+  width:min(180px,30vw);
+  height:auto;
+  display:block;
+  margin:0 auto;
+  position:relative;
+  left:-12px;
+  filter:drop-shadow(0 24px 64px rgba(0,0,0,.5));
+}
+
+#bcc-elementor-page .hero-tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(17px,2.5vw,26px);color:rgba(255,255,255,.82);margin-bottom:52px;position:relative;animation:fadeUp .8s ease .35s both;max-width:660px;line-height:1.45;text-shadow:0 8px 24px rgba(0,0,0,.35)}
+#bcc-elementor-page .hero-tagline span{color:var(--green-bright);font-style:normal;font-weight:700}
+#bcc-elementor-page .hero-meta{display:flex;align-items:stretch;border:1px solid rgba(255,255,255,.18);margin-bottom:52px;position:relative;animation:fadeUp .8s ease .5s both;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.06);box-shadow:0 18px 40px rgba(0,0,0,.16)}
+#bcc-elementor-page .hero-meta-item{text-align:center;padding:18px 30px;border-right:1px solid rgba(255,255,255,.1)}
+#bcc-elementor-page .hero-meta-item:last-child{border-right:none}
+#bcc-elementor-page .hero-meta-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--green-bright);margin-bottom:5px;font-weight:700}
+#bcc-elementor-page .hero-meta-value{font-family:'Playfair Display',serif;font-size:16px;color:#fff;white-space:nowrap;text-shadow:0 8px 20px rgba(0,0,0,.35)}
+#bcc-elementor-page .hero-buttons{display:flex;gap:16px;position:relative;animation:fadeUp .8s ease .35s both;flex-wrap:wrap;justify-content:center}
+#bcc-elementor-page .btn-white{display:inline-block;background:#fff;color:var(--green-deep);font-weight:700;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;padding:18px 44px;text-decoration:none;transition:all .25s;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.3)}
+#bcc-elementor-page .btn-white:hover{background:var(--sage-light);transform:translateY(-2px);box-shadow:0 18px 48px rgba(0,0,0,.3)}
+#bcc-elementor-page .btn-outline-white{display:inline-block;background:rgba(255,255,255,.92);color:var(--green-deep);font-weight:700;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;padding:18px 40px;text-decoration:none;border:1px solid rgba(255,255,255,.96);transition:all .25s;text-align:center;backdrop-filter:blur(8px);box-shadow:0 20px 44px rgba(0,0,0,.28)}
+#bcc-elementor-page .btn-outline-white:hover{border-color:#fff;background:var(--sage-light);transform:translateY(-2px);box-shadow:0 18px 48px rgba(0,0,0,.3)}
+#bcc-elementor-page .scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.25);font-size:9px;letter-spacing:3px;text-transform:uppercase;animation:nudge 2.5s ease-in-out infinite}
+#bcc-elementor-page .hero-arrow{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;padding:0 !important;border:1px solid rgba(255,255,255,.34);border-radius:999px;background:rgba(13,33,24,.18);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;transition:background .25s ease,border-color .25s ease,transform .25s ease;backdrop-filter:blur(8px);line-height:1 !important}
+
+#bcc-elementor-page .hero-arrow:hover{background:rgba(13,33,24,.32);border-color:rgba(255,255,255,.6)}
+#bcc-elementor-page .hero-arrow.prev{left:24px}
+#bcc-elementor-page .hero-arrow.next{right:24px}
+#bcc-elementor-page .hero-arrow svg{display:block}
+@keyframes nudge{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+#bcc-elementor-page .stat-bar{background:var(--off-white);display:grid;grid-template-columns:repeat(6,1fr);border-bottom:2px solid var(--sage-light)}
+#bcc-elementor-page .stat-item{text-align:center;padding:26px 14px;position:relative}
+#bcc-elementor-page .stat-item:not(:last-child)::after{content:'';position:absolute;right:0;top:22%;height:56%;width:1px;background:var(--border)}
+#bcc-elementor-page .stat-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);margin-bottom:7px;font-weight:700}
+#bcc-elementor-page .stat-value{font-family:'Playfair Display',serif;font-size:17px;color:var(--green-deep);font-weight:600}
+
+#bcc-elementor-page .wrap{padding:96px 52px;max-width:1200px;margin:0 auto}
+#bcc-elementor-page .full-bg{padding:96px 52px}
+#bcc-elementor-page .inner{max-width:1200px;margin:0 auto}
+#bcc-elementor-page .bg-off{background:var(--off-white)}
+#bcc-elementor-page .bg-sage{background:var(--sage-faint)}
+#bcc-elementor-page .bg-green{background:var(--green-deep)}
+#bcc-elementor-page .eyebrow{font-size:10px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--green-mid);margin-bottom:12px}
+#bcc-elementor-page .eyebrow-white{color:rgba(255,255,255,.5)}
+#bcc-elementor-page .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,82px);line-height:.93;letter-spacing:1px;margin:0 0 20px;color:var(--text-dark)}
+
+#bcc-elementor-page .section-title em{color:var(--green-rich);font-style:normal}
+#bcc-elementor-page .section-title-white{color:#fff}
+#bcc-elementor-page .section-title-white em{color:var(--green-bright)}
+#bcc-elementor-page .section-body{font-size:16.5px;line-height:1.85;color:var(--text-body);max-width:580px}
+#bcc-elementor-page .section-body-white{color:rgba(255,255,255,.7)}
+#bcc-elementor-page .green-rule{width:44px;height:3px;background:var(--green-mid);margin:24px 0}
+
+#bcc-elementor-page .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+#bcc-elementor-page .about-image-box{width:100%;aspect-ratio:4/3;background:var(--green-deep);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;border:1px solid var(--border-mid)}
+#bcc-elementor-page .about-gallery{position:relative;width:100%;height:100%}
+#bcc-elementor-page .about-gallery-slide{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
+#bcc-elementor-page .about-gallery-slide.active{opacity:1}
+#bcc-elementor-page .about-gallery-slide img{width:100%;height:100%;object-fit:cover;display:block}
+#bcc-elementor-page .about-gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0 !important;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:rgba(13,33,24,.22);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;transition:background .2s ease,border-color .2s ease;backdrop-filter:blur(8px);line-height:1 !important}
+
+#bcc-elementor-page .about-gallery-arrow:hover{background:rgba(13,33,24,.34);border-color:rgba(255,255,255,.58)}
+#bcc-elementor-page .about-gallery-arrow.prev{left:14px}
+#bcc-elementor-page .about-gallery-arrow.next{right:14px}
+#bcc-elementor-page .about-caption{font-size:11px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;margin-top:12px}
+
+#bcc-elementor-page .included-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+#bcc-elementor-page .inc-card{background:var(--white);display:flex;flex-direction:column;border:1px solid var(--border);transition:all .3s;overflow:hidden}
+#bcc-elementor-page .inc-card:hover{box-shadow:0 18px 50px rgba(26,71,49,.12);transform:translateY(-4px)}
+#bcc-elementor-page .inc-media{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--sage-faint)}
+#bcc-elementor-page .inc-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+#bcc-elementor-page .inc-card:hover .inc-media img{transform:scale(1.04)}
+#bcc-elementor-page .inc-body{padding:26px 28px 30px}
+#bcc-elementor-page .inc-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;margin-bottom:8px;color:var(--text-dark)}
+#bcc-elementor-page .inc-desc{font-size:14px;color:var(--text-muted);line-height:1.65}
+
+#bcc-elementor-page .events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+#bcc-elementor-page .event-card{background:var(--white);border:1px solid var(--border);transition:all .3s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+#bcc-elementor-page .event-card:hover{box-shadow:0 18px 50px rgba(26,71,49,.12);transform:translateY(-4px)}
+#bcc-elementor-page .event-media{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--sage-faint);position:relative}
+#bcc-elementor-page .event-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+#bcc-elementor-page .event-card:hover .event-media img{transform:scale(1.04)}
+#bcc-elementor-page .event-number{display:none}
+#bcc-elementor-page .event-body{padding:26px 28px 30px}
+#bcc-elementor-page .event-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;margin-bottom:8px;color:var(--text-dark)}
+#bcc-elementor-page .event-desc{font-size:14px;color:var(--text-muted);line-height:1.65}
+
+#bcc-elementor-page .heckle-card{background:var(--green-deep);position:relative;overflow:hidden;grid-column:span 3;border:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;min-height:320px}
+#bcc-elementor-page .heckle-content{padding:52px 48px;display:flex;flex-direction:column;justify-content:center}
+#bcc-elementor-page .heckle-media{width:100%;height:100%;min-height:280px;overflow:hidden}
+#bcc-elementor-page .heckle-media img{width:100%;height:100%;object-fit:cover;display:block}
+#bcc-elementor-page .heckle-tag{display:inline-block;background:var(--white);color:var(--green-deep);font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:5px 16px;margin-bottom:20px;align-self:flex-start}
+#bcc-elementor-page .heckle-title{font-family:'Bebas Neue',sans-serif;font-size:60px;line-height:.95;color:#fff;margin-bottom:14px;letter-spacing:1px;max-width:560px}
+#bcc-elementor-page .heckle-body{font-size:16px;color:rgba(255,255,255,.75);line-height:1.75;max-width:540px}
+
+#bcc-elementor-page .extras-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+#bcc-elementor-page .extra-card{background:var(--white);border:1px solid var(--border);transition:all .3s;overflow:hidden;display:flex;flex-direction:column}
+#bcc-elementor-page .extra-card:hover{box-shadow:0 18px 50px rgba(26,71,49,.12);transform:translateY(-4px)}
+#bcc-elementor-page .extra-media{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--sage-faint)}
+#bcc-elementor-page .extra-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+#bcc-elementor-page .extra-card:hover .extra-media img{transform:scale(1.04)}
+#bcc-elementor-page .extra-body{padding:26px 28px 30px}
+#bcc-elementor-page .extra-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:var(--text-dark);margin-bottom:8px}
+#bcc-elementor-page .extra-desc{font-size:14px;color:var(--text-muted);line-height:1.65}
+
+#bcc-elementor-page .pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:52px}
+#bcc-elementor-page .p-card{background:var(--white);padding:44px 28px;position:relative;display:flex;flex-direction:column;border:1px solid var(--border);border-top:4px solid var(--sage-light);transition:all .3s}
+#bcc-elementor-page .p-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(26,71,49,.12);z-index:1}
+#bcc-elementor-page .p-card.featured{border-top-color:var(--green-rich);background:var(--green-pale)}
+#bcc-elementor-page .p-card.premium{border-top-color:var(--gold);background:#FFFDF7}
+#bcc-elementor-page .p-card.sponsor-only{border-top-color:var(--text-muted);background:var(--off-white)}
+#bcc-elementor-page .p-badge{position:absolute;top:-1px;left:28px;font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:5px 14px}
+#bcc-elementor-page .p-badge.green{background:var(--green-rich);color:#fff}
+#bcc-elementor-page .p-badge.gold{background:var(--gold);color:#fff}
+#bcc-elementor-page .p-tier{font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;font-weight:700}
+#bcc-elementor-page .p-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--text-dark);margin-bottom:22px;line-height:1.25}
+#bcc-elementor-page .p-price{font-family:'Bebas Neue',sans-serif;font-size:68px;line-height:.9;color:var(--green-deep);margin-bottom:4px;letter-spacing:1px}
+#bcc-elementor-page .p-price sup{font-size:28px;vertical-align:top;margin-top:10px;display:inline-block}
+#bcc-elementor-page .p-per{font-size:12px;color:var(--text-muted);margin-bottom:26px}
+#bcc-elementor-page .p-divider{height:1px;background:var(--border);margin-bottom:24px}
+#bcc-elementor-page .p-features{list-style:none;display:flex;flex-direction:column;gap:11px;flex:1;margin-bottom:30px}
+#bcc-elementor-page .p-features li{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--text-body);line-height:1.5}
+#bcc-elementor-page .p-features li::before{content:'✓';color:var(--green-rich);font-weight:700;flex-shrink:0;font-size:12px;margin-top:1px}
+#bcc-elementor-page .btn-green{display:inline-block;background:var(--green-deep);color:#fff;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:15px 24px;text-decoration:none;transition:all .25s;text-align:center;border:none;cursor:pointer}
+#bcc-elementor-page .btn-green:hover{background:var(--green-rich);transform:translateY(-2px);box-shadow:0 10px 30px rgba(26,71,49,.25)}
+#bcc-elementor-page .btn-green-outline{display:inline-block;background:transparent;color:var(--green-deep);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:14px 24px;text-decoration:none;border:2px solid var(--green-deep);transition:all .25s;text-align:center;cursor:pointer}
+#bcc-elementor-page .btn-green-outline:hover{background:var(--green-deep);color:#fff}
+#bcc-elementor-page .p-note{text-align:center;margin-top:32px;font-size:14px;color:var(--text-muted)}
+#bcc-elementor-page .p-note a{color:var(--green-rich);text-decoration:none}
+#bcc-elementor-page .p-note a:hover{text-decoration:underline}
+
+#bcc-elementor-page .register-section{background:var(--green-deep);padding:110px 52px;position:relative;overflow:hidden}
+#bcc-elementor-page .register-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 90% 50%,rgba(82,168,112,.1) 0%,transparent 70%);pointer-events:none}
+#bcc-elementor-page .register-inner{max-width:820px;margin:0 auto;position:relative}
+#bcc-elementor-page .form-embed-zone{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:32px 28px;text-align:left;margin-top:52px}
+#bcc-elementor-page .form-embed-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25)}
+#bcc-elementor-page .registration-accordion{margin-top:44px;display:flex;flex-direction:column;gap:14px}
+#bcc-elementor-page .registration-accordion{display:flex;flex-direction:column;gap:16px}
+#bcc-elementor-page .registration-accordion .accordion-item{background:#ffffff !important;border:1px solid #e5e5e5 !important;scroll-margin-top:120px;overflow:hidden;box-shadow:none !important}
+#bcc-elementor-page .registration-accordion .accordion-header{width:100%;background:#ffffff !important;color:#1A4731 !important;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;border:none !important;text-align:left;font-family:'Playfair Display',serif !important;font-size:24px !important;font-weight:700;appearance:none;-webkit-appearance:none;box-shadow:none !important}
+#bcc-elementor-page .registration-accordion .accordion-header:hover{background:#f9f9f9 !important}
+#bcc-elementor-page .registration-accordion .accordion-header-text{display:flex;flex-direction:column;gap:4px}
+#bcc-elementor-page .registration-accordion .accordion-sub{font-family:'DM Sans',sans-serif !important;font-size:13px !important;font-weight:400;letter-spacing:0;color:#6B8B74 !important}
+#bcc-elementor-page .registration-accordion .accordion-icon{font-size:28px;line-height:1;transition:transform .25s ease;color:#1A4731 !important;flex-shrink:0;font-family:'DM Sans',sans-serif !important}
+#bcc-elementor-page .registration-accordion .accordion-content{display:none;background:#ffffff !important;padding:24px;border-top:1px solid #e5e5e5 !important}
+#bcc-elementor-page .registration-accordion .accordion-item.active .accordion-content{display:block}
+#bcc-elementor-page .registration-accordion .accordion-item.active .accordion-icon{transform:rotate(45deg)}
+#bcc-elementor-page .registration-accordion .form-shortcode{background:#ffffff !important;border:1px dashed #d8d8d8 !important;padding:18px 20px;color:#1A4731 !important;font-size:15px;word-break:break-word;font-family:'DM Sans',sans-serif !important}
+#bcc-elementor-page .registration-accordion,#bcc-elementor-page .registration-accordion *{box-sizing:border-box}
+#bcc-elementor-page .registration-accordion button,#bcc-elementor-page .registration-accordion span,#bcc-elementor-page .registration-accordion div{max-width:none}
+
+#bcc-elementor-page .faq-list{margin-top:52px;max-width:780px;display:flex;flex-direction:column;gap:0}
+#bcc-elementor-page .faq-item{background:var(--white);overflow:hidden;border:1px solid var(--border);border-top:none}
+#bcc-elementor-page .faq-item:first-child{border-top:1px solid var(--border)}
+#bcc-elementor-page .faq-q{padding:22px 30px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--text-dark);transition:background .2s;user-select:none;gap:20px}
+#bcc-elementor-page .faq-q:hover{background:var(--sage-faint)}
+#bcc-elementor-page .faq-plus{font-size:22px;color:var(--green-rich);transition:transform .25s;flex-shrink:0;line-height:1;font-weight:300}
+#bcc-elementor-page .faq-item.open .faq-plus{transform:rotate(45deg)}
+#bcc-elementor-page .faq-item.open .faq-q{background:var(--sage-faint)}
+#bcc-elementor-page .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;padding:0 30px;font-size:15px;color:var(--text-body);line-height:1.85}
+#bcc-elementor-page .faq-item.open .faq-a{max-height:300px;padding:0 30px 26px}
+
+#bcc-elementor-page footer{background:var(--green-deep);border-top:1px solid rgba(255,255,255,.08);padding:56px 52px 40px;text-align:center}
+#bcc-elementor-page .footer-tag{font-family:'Playfair Display',serif;font-style:italic;color:rgba(255,255,255,.45);font-size:14px;margin-bottom:28px}
+#bcc-elementor-page .footer-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+#bcc-elementor-page .footer-links a{font-size:11px;letter-spacing:1px;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
+#bcc-elementor-page .footer-links a:hover{color:#fff}
+#bcc-elementor-page .footer-copy{font-size:11px;color:rgba(255,255,255,.2)}
+#bcc-elementor-page .footer-nap{font-style:normal;font-size:13px;line-height:1.7;color:rgba(255,255,255,.7);margin:0 0 20px}
+#bcc-elementor-page .footer-nap b{color:#fff;font-weight:600}
+#bcc-elementor-page .footer-nap a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+#bcc-elementor-page .wpforms-container .wpforms-field,
+#bcc-elementor-page .wpforms-container-full .wpforms-field{
+  padding-bottom:18px !important;
+}
+
+#bcc-elementor-page .wpforms-container .wpforms-field-label,
+#bcc-elementor-page .wpforms-container-full .wpforms-field-label{
+  margin-bottom:8px !important;
+}
+
+#bcc-elementor-page .wpforms-container .wpforms-submit-container,
+#bcc-elementor-page .wpforms-container-full .wpforms-submit-container{
+  margin-top:12px !important;
+}
+
+@media(max-width:1060px){#bcc-elementor-page .pricing-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+  #bcc-elementor-page .nav-main{padding:10px 14px;gap:14px}
+  #bcc-elementor-page .nav-inline-details{gap:12px 18px}
+  #bcc-elementor-page .nav-details{gap:14px 22px;padding:10px 20px}
+  #bcc-elementor-page .nav-detail-item{gap:7px}
+  #bcc-elementor-page .nav-detail-label{font-size:9px;letter-spacing:2px}
+  #bcc-elementor-page .nav-detail-value{font-size:12px}
+  #bcc-elementor-page .wrap,#bcc-elementor-page .full-bg,#bcc-elementor-page .register-section{padding:72px 24px}
+  #bcc-elementor-page .stat-bar{grid-template-columns:repeat(3,1fr)}
+  #bcc-elementor-page .about-grid{grid-template-columns:1fr;gap:44px}
+  #bcc-elementor-page .included-grid{grid-template-columns:1fr 1fr}
+  #bcc-elementor-page .events-grid{grid-template-columns:1fr 1fr}
+  #bcc-elementor-page .heckle-card{grid-column:span 2;grid-template-columns:1fr}
+  #bcc-elementor-page .heckle-media{min-height:220px;order:-1}
+  #bcc-elementor-page .extras-grid{grid-template-columns:1fr}
+  #bcc-elementor-page .hero{padding:160px 24px 90px}
+  #bcc-elementor-page .about-gallery-arrow{width:34px;height:34px}
+}
+@media(max-width:640px){
+  #bcc-elementor-page .nav-main{
+    padding:10px 12px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+    gap:10px;
+    min-height:58px;
+  }
+
+  #bcc-elementor-page .nav-logo{
+    display:flex;
+    align-items:center;
+    justify-self:start;
+  }
+
+  #bcc-elementor-page .nav-logo::before{
+    width:88px;
+    height:22px;
+  }
+
+  #bcc-elementor-page .nav-inline-details{
+    display:none;
+  }
+
+  #bcc-elementor-page .nav-cta{
+    justify-self:end;
+    margin-left:0;
+    padding:9px 12px;
+    font-size:9px;
+    letter-spacing:1.2px;
+  }
+
+  #bcc-elementor-page .hero-slide-bondhead-group{
+    background-position:center 68% !important;
+    background-size:cover !important;
+  }
+
+  #bcc-elementor-page .included-grid{grid-template-columns:1fr}
+  #bcc-elementor-page .events-grid{grid-template-columns:1fr}
+  #bcc-elementor-page .heckle-card{grid-column:span 1}
+  #bcc-elementor-page .pricing-grid{grid-template-columns:1fr;max-width:440px}
+  #bcc-elementor-page .stat-bar{grid-template-columns:1fr 1fr}
+  #bcc-elementor-page .hero{padding:140px 24px 80px}
+  #bcc-elementor-page .hero-arrow{width:44px;height:44px}
+  #bcc-elementor-page .hero-arrow.prev{left:14px}
+  #bcc-elementor-page .hero-arrow.next{right:14px}
+  #bcc-elementor-page .about-gallery-arrow{width:32px;height:32px}
+  #bcc-elementor-page .about-gallery-arrow.prev{left:10px}
+  #bcc-elementor-page .about-gallery-arrow.next{right:10px}
+  #bcc-elementor-page footer{padding:44px 24px 32px}
+  #bcc-elementor-page .heckle-title{font-size:44px}
+  #bcc-elementor-page .heckle-content{padding:36px 28px}
+}
+
+#bcc-elementor-page .hero-logo-wrap{
+  display:block !important;
+}
+
+#bcc-elementor-page .hero-slideshow{
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+
+#bcc-elementor-page .hero-grain{
+  position:absolute;
+  inset:0;
+  z-index:1;
+}
+
+#bcc-elementor-page .hero-badge,
+#bcc-elementor-page .hero-logo-wrap,
+#bcc-elementor-page .hero-buttons,
+#bcc-elementor-page .scroll-cue{
+  position:relative;
+  z-index:2;
+}
+
+#bcc-elementor-page .hero-badge{
+  color:#ffffff !important;
+  text-shadow:0 4px 20px rgba(0,0,0,0.6);
+}
+
+#bcc-elementor-page .hero-badge-dot{
+  background:#ffffff !important;
+}
+</style>
+
+<div id="bcc-elementor-page">
+<nav>
+  <div class="nav-main">
+    <a href="https://thebogeyclub.com" class="nav-logo">
+      <img src="https://thebogeyclub.com/wp-content/uploads/2026/04/3.png" alt="The Bogey Club logo">
+    </a>
+    <div class="nav-inline-details">
+      <div class="nav-detail-item"><span class="nav-detail-label">Date</span><span class="nav-detail-value">Thursday, June 4, 2026</span></div>
+      <div class="nav-detail-item"><span class="nav-detail-label">Venue</span><span class="nav-detail-value">The Club at Bond Head</span></div>
+      <div class="nav-detail-item"><span class="nav-detail-label">Tee Off</span><span class="nav-detail-value">10:00 AM Shotgun Start</span></div>
+      <div class="nav-detail-item"><span class="nav-detail-label">Format</span><span class="nav-detail-value">Best Ball Scramble</span></div>
+    </div>
+    <a href="https://thebogeyclub.com/leagues-and-events/" class="nav-cta">Leagues &amp; Events</a>
+  </div>
+  <div class="nav-details">
+    <div class="nav-detail-item"><span class="nav-detail-label">Date</span><span class="nav-detail-value">Thursday, June 4, 2026</span></div>
+    <div class="nav-detail-item"><span class="nav-detail-label">Venue</span><span class="nav-detail-value">The Club at Bond Head</span></div>
+    <div class="nav-detail-item"><span class="nav-detail-label">Tee Off</span><span class="nav-detail-value">10:00 AM Shotgun Start</span></div>
+    <div class="nav-detail-item"><span class="nav-detail-label">Format</span><span class="nav-detail-value">Best Ball Scramble</span></div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-slideshow" aria-hidden="true">
+    <div class="hero-slide active" style="background-image:url('https://thebogeyclub.com/wp-content/uploads/2026/11/IMG_0916-opt.webp');"></div>
+    <div class="hero-slide" style="background-image:url('https://thebogeyclub.com/wp-content/uploads/2026/11/IMG_2999-opt.webp');background-position:center 25%;"></div>
+    <div class="hero-slide" style="background-image:url('https://thebogeyclub.com/wp-content/uploads/2026/11/IMG_2312-opt.webp');"></div>
+    <div class="hero-slide" style="background-image:url('https://thebogeyclub.com/wp-content/uploads/2026/11/Untitled-design-17-opt.webp');"></div>
+    <div class="hero-slide" style="background-image:url('https://thebogeyclub.com/wp-content/uploads/2026/11/R57A9119-opt.webp');"></div>
+    <div class="hero-slide" style="background-image:url('https://thebogeyclub.com/wp-content/uploads/2026/11/IMG_2520-opt.webp');"></div>
+    <div class="hero-slide" style="background-image:url('https://thebogeyclub.com/wp-content/uploads/2026/11/R57A9035-opt.webp');"></div>
+  </div>
+  <div class="hero-grain"></div>
+  <button class="hero-arrow prev" type="button" aria-label="Previous slide">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11.25 3.75L6 9l5.25 5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="hero-arrow next" type="button" aria-label="Next slide">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6.75 3.75L12 9l-5.25 5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="hero-logo-wrap"><h1 style="margin:0;font-size:inherit;line-height:0">
+    <img src="https://thebogeyclub.com/wp-content/uploads/2026/11/The-Bogey-Club-Logo-2-1-opt.webp" alt="The Bogey Club Classic 2026 golf tournament" class="hero-classic-logo">
+  </h1></div>
+  <div class="hero-badge"><div class="hero-badge-dot"></div>4th Annual Tournament &nbsp;&middot;&nbsp; Played June 4, 2026</div>
+  <div class="hero-buttons">
+    <a class="btn-white" href="https://thebogeyclub.com/leagues-and-events/">Leagues &amp; Events</a>
+    <a href="#included" class="btn-outline-white">See What&#8217;s Included</a>
+  </div>
+  <div class="scroll-cue">
+    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5v10M1.5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Scroll
+  </div>
+</section>
+
+<div class="stat-bar">
+  <div class="stat-item"><div class="stat-label">Edition</div><div class="stat-value">4th Annual</div></div>
+  <div class="stat-item"><div class="stat-label">Date</div><div class="stat-value">Thursday, June 4, 2026</div></div>
+  <div class="stat-item"><div class="stat-label">Course</div><div class="stat-value">The Club at Bond Head</div></div>
+  <div class="stat-item"><div class="stat-label">Shotgun Start</div><div class="stat-value">10:00 AM</div></div>
+  <div class="stat-item"><div class="stat-label">Format</div><div class="stat-value">Scramble</div></div>
+  <div class="stat-item"><div class="stat-label">Entry From</div><div class="stat-value">$235 / Golfer</div></div>
+</div>
+
+<div class="wrap" id="details">
+  <div class="about-grid">
+    <div>
+      <div class="eyebrow">About the Event</div>
+      <h2 class="section-title">Bigger.<br><em>Bolder.</em><br>Year Four.</h2>
+      <div class="green-rule"></div>
+      <p class="section-body" style="margin-bottom:18px;">Year four was the biggest and baddest Bogey Club Classic yet. We took over The Club at Bond Head on June 4th for a full day of competition, laughs, great food, and moments we&rsquo;ll be talking about until the next one.</p>
+      <p class="section-body">The best-ball scramble format means every skill level belongs here. Whether you&#8217;re chasing birdies or just swinging for the vibes &#8212; this is one tournament you won&#8217;t want to miss.</p>
+    </div>
+    <div>
+      <div class="about-image-box">
+        <div class="about-gallery">
+          <div class="about-gallery-slide active">
+            <img src="https://thebogeyclub.com/wp-content/uploads/2026/11/Bondhead-Clubhouse-1938-opt.webp" alt="The Club at Bond Head clubhouse above the practice green" loading="lazy">
+          </div>
+          <div class="about-gallery-slide">
+            <img src="https://thebogeyclub.com/wp-content/uploads/2026/04/20938_Clubatbondhead.jpg" alt="Aerial view of a fairway lined with bunkers at The Club at Bond Head" loading="lazy" style="object-position:center 78%;">
+          </div>
+          <div class="about-gallery-slide">
+            <img src="https://thebogeyclub.com/wp-content/uploads/2026/04/720x400.jpeg" alt="Pond and fairway below the clubhouse at The Club at Bond Head" loading="lazy">
+          </div>
+          <div class="about-gallery-slide">
+            <img src="https://thebogeyclub.com/wp-content/uploads/2026/11/BondHead-BHNorth_02_8158-web-opt.webp" alt="Bunkered green framed by an oak tree on the North course at The Club at Bond Head" loading="lazy">
+          </div>
+          <button class="about-gallery-arrow prev" type="button" aria-label="Previous golf course image">
+            <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M11.25 3.75L6 9l5.25 5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="about-gallery-arrow next" type="button" aria-label="Next golf course image">
+            <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M6.75 3.75L12 9l-5.25 5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="about-caption">The Club at Bond Head &middot; Bond Head, Ontario</div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-off full-bg" id="included">
+  <div class="inner">
+    <div class="eyebrow">Everything Taken Care Of</div>
+    <h2 class="section-title">What&#8217;s <em>Included</em></h2>
+    <p class="section-body">One price. All day. Nothing to worry about except your swing.</p>
+    <div class="included-grid">
+      <div class="inc-card">
+        <div class="inc-media"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/4D9A2219-opt.webp" alt="Caesars lined up on a table at The Bogey Club Classic" loading="lazy"></div>
+        <div class="inc-body"><div class="inc-title">Breakfast</div><div class="inc-desc">We will have bagels, coffee, donuts, and a Caesar bar.</div></div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-media"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/R57A9261-opt.webp" alt="Golfers at dinner in the clubhouse banquet hall after The Bogey Club Classic" loading="lazy"></div>
+        <div class="inc-body"><div class="inc-title">Dinner</div><div class="inc-desc">A delicious dinner closes out the day while winners are crowned.</div></div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-media"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/4D9A2286-opt.webp" alt="Rows of power carts lined up for The Bogey Club Classic" loading="lazy"></div>
+        <div class="inc-body"><div class="inc-title">Green Fees &amp; Power Cart</div><div class="inc-desc">18 holes at The Club at Bond Head with a power cart for every group.</div></div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-media"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/4D9A2257-opt.webp" alt="Golfer wearing a Bogey Club t-shirt with a vintage golf graphic on the back" loading="lazy"></div>
+        <div class="inc-body"><div class="inc-title">Bogey Club Branded Gift</div><div class="inc-desc">Every golfer goes home with a free Bogey Club branded gift. Look good, play average.</div></div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-media"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/4D9A2833-opt.webp" alt="The Bogey Club Classic champions trophy" loading="lazy" style="object-position:center 58%;"></div>
+        <div class="inc-body"><div class="inc-title">Prizes &amp; Giveaways</div><div class="inc-desc">Prizes and giveaways throughout the entire event &#8212; on the course, at dinner, and everywhere in between.</div></div>
+      </div>
+      <div class="inc-card">
+        <div class="inc-media"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/R57A9119-opt.webp" alt="Golfers axe throwing at an on-course activity during The Bogey Club Classic" loading="lazy"></div>
+        <div class="inc-body"><div class="inc-title">On-Course Experiences</div><div class="inc-desc">Interactive games, challenges, and contests built into every corner of your round.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="full-bg">
+  <div class="inner">
+    <div class="eyebrow">On-Course Action</div>
+    <h2 class="section-title">More Than <em>Just Golf</em></h2>
+    <p class="section-body">Every hole has something going on. Here&#8217;s what&#8217;s waiting for you out there.</p>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-media"><div class="event-number">01</div><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/edit-size-3-opt.webp" alt="TaylorMade golf bags and demo clubs lined up at The Bogey Club Classic" loading="lazy"></div>
+        <div class="event-body"><div class="event-name">TaylorMade Demo Experience</div><div class="event-desc">Get hands-on with the latest TaylorMade equipment mid-round. Try it. Love it. Blame us.</div></div>
+      </div>
+      <div class="event-card">
+        <div class="event-media"><div class="event-number">02</div><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/z-outdoor_gallery_40-opt.webp" alt="Golf balls scattered around the pin in the closest-to-the-pin contest" loading="lazy"></div>
+        <div class="event-body"><div class="event-name">Closest to the Pin</div><div class="event-desc">Stick it stiff on the designated par-3. Tightest shot walks away with something worth bragging about.</div></div>
+      </div>
+      <div class="event-card">
+        <div class="event-media"><div class="event-number">03</div><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/R57A8789-opt.webp" alt="Golfer finishing a drive in the longest drive contest" loading="lazy"></div>
+        <div class="event-body"><div class="event-name">Longest Drive</div><div class="event-desc">Grip it and rip it. The biggest bomb on the designated hole earns a prize. Let it fly.</div></div>
+      </div>
+      <div class="event-card">
+        <div class="event-media"><div class="event-number">04</div><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/IMG_2496-opt.webp" alt="Golfers watching from the clubhouse balcony during the ball toss" loading="lazy"></div>
+        <div class="event-body"><div class="event-name">Ball Toss Game</div><div class="event-desc">A crowd favourite. Takes skill. Takes nerve. Takes a few tries. Details on the day.</div></div>
+      </div>
+      <div class="event-card">
+        <div class="event-media"><div class="event-number">05</div><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/z-outdoor_gallery_6-opt.webp" alt="Golfers on the tee watching a shot during Beat the Pro" loading="lazy"></div>
+        <div class="event-body"><div class="event-name">Beat the Pro Challenge</div><div class="event-desc">Think you can take down our pro? Step up, show your best shot, let the scorecard decide.</div></div>
+      </div>
+      <div class="heckle-card">
+        <div class="heckle-content">
+          <div class="heckle-tag">Tournament Signature</div>
+          <div class="heckle-title">The Heckle Hole</div>
+          <div class="heckle-body">Every Bogey Club Classic has one signature moment &#8212; and this is it. One hole. A very enthusiastic crowd. Very unsolicited commentary. All the pressure, all the laughs. Think you can tune it out? We&#8217;ll see about that.</div>
+        </div>
+        <div class="heckle-media"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/R57A8833-opt.webp" alt="A heckler with a megaphone distracting a golfer at The Heckle Hole" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-sage full-bg">
+  <div class="inner">
+    <div class="eyebrow">Even More on the Day</div>
+    <h2 class="section-title">Draws, Raffles<br>&amp; <em>Silent Auction</em></h2>
+    <div class="extras-grid">
+      <div class="extra-card">
+        <div class="extra-media"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/4D9A2237-opt.webp" alt="Raffle drum full of tickets for the 50/50 draw" loading="lazy"></div>
+        <div class="extra-body"><div class="extra-title">50/50 Draw</div><div class="extra-desc">Buy your tickets on the day. Half goes to the winner, half stays in the pot. More tickets, better odds.</div></div>
+      </div>
+      <div class="extra-card">
+        <div class="extra-media"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/4D9A2870-opt.webp" alt="A signed Toronto Maple Leafs jersey and a Bogey Club hat among the raffle prizes" loading="lazy"></div>
+        <div class="extra-body"><div class="extra-title">Raffle Prizes</div><div class="extra-desc">Raffle prizes throughout the day covering gear, experiences, and more. You&#8217;ve got to be in it to win it.</div></div>
+      </div>
+      <div class="extra-card">
+        <div class="extra-media"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/IMG_2634-opt.webp" alt="A TaylorMade staff bag up for silent auction" loading="lazy"></div>
+        <div class="extra-body"><div class="extra-title">Silent Auction</div><div class="extra-desc">Bid on curated items and experiences throughout the day. Set your max, watch the board, come out on top.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="full-bg bg-off">
+  <div class="inner">
+    <div class="eyebrow">2026 Pricing</div>
+    <h2 class="section-title">Pick Your <em>Spot</em></h2>
+    <p class="section-body">All golfer packages include 18 holes, power cart, breakfast, dinner, branded gift, and entry into every on-course event.</p>
+    <div class="pricing-grid">
+      <div class="p-card">
+        <div class="p-tier">Entry</div>
+        <div class="p-name">Single Golfer</div>
+        <div class="p-price"><sup>$</sup>235</div>
+        <div class="p-per">per golfer</div>
+        <div class="p-divider"></div>
+        <ul class="p-features">
+          <li>18 holes at The Club at Bond Head</li>
+          <li>Power cart included</li>
+          <li>Full breakfast &amp; dinner</li>
+          <li>Bogey Club branded gift</li>
+          <li>Entry into all contests &amp; events</li>
+          <li>We&#8217;ll pair you with a group</li>
+        </ul>
+        <a href="#register-solo" class="btn-green">Register Solo</a>
+      </div>
+      <div class="p-card featured">
+        <div class="p-badge green">Most Popular</div>
+        <div class="p-tier">Team Entry</div>
+        <div class="p-name">Full Foursome</div>
+        <div class="p-price"><sup>$</sup>940</div>
+        <div class="p-per">for a team of 4</div>
+        <div class="p-divider"></div>
+        <ul class="p-features">
+          <li>Everything included in Single Golfer &times;4</li>
+          <li>Your full foursome, same tee time</li>
+          <li>Compete together all day</li>
+          <li>One simple registration</li>
+          <li>No split payments</li>
+        </ul>
+        <a href="#register-foursome" class="btn-green">Register a Foursome</a>
+      </div>
+      <div class="p-card premium">
+        <div class="p-tier">Team + Sponsorship</div>
+        <div class="p-name">Foursome &amp; Hole Sponsorship</div>
+        <div class="p-price"><sup>$</sup>1,440</div>
+        <div class="p-per">foursome entry + branded hole</div>
+        <div class="p-divider"></div>
+        <ul class="p-features">
+          <li>Everything in Full Foursome</li>
+          <li>Branded signage on your hole</li>
+          <li>Recognition in all event materials</li>
+          <li>Shoutout at the awards ceremony</li>
+          <li>Limited sponsorships available</li>
+        </ul>
+        <a href="#register-foursome-sponsor" class="btn-green">Get Your Hole</a>
+      </div>
+      <div class="p-card sponsor-only">
+        <div class="p-tier">Sponsorship Only</div>
+        <div class="p-name">Hole Sponsorship</div>
+        <div class="p-price"><sup>$</sup>500</div>
+        <div class="p-per">brand exposure on one hole</div>
+        <div class="p-divider"></div>
+        <ul class="p-features">
+          <li>Branded signage on your assigned hole</li>
+          <li>Logo in all event materials</li>
+          <li>Shoutout at awards ceremony</li>
+          <li>No player entry required</li>
+          <li>Great standalone brand play</li>
+        </ul>
+        <a href="#register-sponsor" class="btn-green-outline">Sponsor a Hole</a>
+      </div>
+    </div>
+    <p class="p-note">Full payment required at time of registration. Questions? <a href="mailto:golf@thebogeyclub.com">Contact us.</a></p>
+  </div>
+</div>
+
+<div class="register-section" id="register"> <div class="register-inner"> <div class="eyebrow eyebrow-white">That&rsquo;s a Wrap</div> <h2 class="section-title section-title-white">The 2026 Classic Is in the Books</h2> <p class="section-body section-body-white">Thanks to every golfer, sponsor and volunteer who came out to The Club at Bond Head on Thursday, June 4, 2026. Registration for this year is closed. Dates for the 2027 Bogey Club Classic will be posted on our Leagues &amp; Events page and Instagram.</p> <div class="hero-buttons" style="position:static;justify-content:center;margin-top:28px"> <a class="btn-white" href="https://thebogeyclub.com/leagues-and-events/">Leagues &amp; Events</a> <a class="btn-outline-white" href="https://thebogeyclub.com/the-bogey-club-classic-2025-photo-gallery/">2025 Photo Gallery</a> </div> </div> </div>
+<div class="wrap">
+  <div class="eyebrow">FAQ</div>
+  <h2 class="section-title">Got <em>Questions?</em></h2>
+  <div class="faq-list">
+    <div class="faq-item"><div class="faq-q">Can I register solo if I don&#8217;t have a full group? <span class="faq-plus">+</span></div><div class="faq-a">Yes, absolutely. Register as a single golfer and we&#8217;ll pair you with other players. A lot of regulars started this way &#8212; it&#8217;s part of the fun.</div></div>
+    <div class="faq-item"><div class="faq-q">Is there a handicap requirement? <span class="faq-plus">+</span></div><div class="faq-a">None at all. The best-ball scramble format is built for every skill level. Whether you&#8217;re a scratch golfer or a first-year hacker, you belong here.</div></div>
+    <div class="faq-item"><div class="faq-q">When is payment due? <span class="faq-plus">+</span></div><div class="faq-a">Full payment is required at time of registration to secure your spot. Spots are not held without payment &#8212; and they are limited, so don&#8217;t sit on it.</div></div>
+    <div class="faq-item"><div class="faq-q">What time does everything start? <span class="faq-plus">+</span></div><div class="faq-a">Shotgun start is at 10:00 AM. Arrive early to enjoy breakfast and check in on site. A full schedule will be sent to all registered players ahead of the event.</div></div>
+    <div class="faq-item"><div class="faq-q">What should I bring on the day? <span class="faq-plus">+</span></div><div class="faq-a">Your clubs, proper golf footwear (soft spikes preferred), sunscreen, and a thick skin for the Heckle Hole. Breakfast, dinner, cart, and your gift are all handled.</div></div>
+    <div class="faq-item"><div class="faq-q">What exactly is the Heckle Hole? <span class="faq-plus">+</span></div><div class="faq-a">You&#8217;ll find out on June 4th. Let&#8217;s just say it&#8217;s become the most talked-about moment at every Bogey Club Classic for a reason. Work on your mental game.</div></div>
+    <div class="faq-item"><div class="faq-q">What does a Hole Sponsorship include? <span class="faq-plus">+</span></div><div class="faq-a">Branded signage on your assigned hole, logo in all event materials, and a shoutout at the awards ceremony. Available standalone at $500 or bundled with a full foursome at $1,440. Limited spots &#8212; reach out early.</div></div>
+    <div class="faq-item"><div class="faq-q">What&#8217;s the cancellation policy? <span class="faq-plus">+</span></div><div class="faq-a">Please review our <a href="https://thebogeyclub.com/cancellation-policy/" style="color:var(--green-rich);text-decoration:none;">full cancellation policy</a> before registering. Refund requests must be submitted at least 14 days before the event and are reviewed case-by-case.</div></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-tag">&#8220;Good swings, bad swings, doesn&#8217;t matter&hellip; the drinks are still cold.&#8221;</div>
+  <div class="footer-links">
+    <a href="https://thebogeyclub.com">Home</a>
+    <a href="https://thebogeyclub.com/leagues-and-events/">Leagues &amp; Events</a>
+    <a href="https://thebogeyclub.myshopify.com/">Shop</a>
+    <a href="mailto:golf@thebogeyclub.com">Contact</a>
+    <a href="https://thebogeyclub.com/cancellation-policy/">Cancellation Policy</a>
+    <a href="https://thebogeyclub.com/#tt-privacy">Privacy Policy</a>
+  </div>
+  <address class="footer-nap"><b>The Bogey Club</b><br>17705 Leslie Street, Unit 5, Newmarket, ON L3Y 3E3, Canada<br><a href="tel:+19052354653">(905) 235-4653</a><br>Bar and staffed bays: 9:00 am to 12:00 am daily<br>Automated bays: open 24/7 (booked online)</address>
+  <div class="footer-copy">&copy; 2026 The Bogey Club. All Rights Reserved.</div>
+</footer>
+</div>
+
+<script>
+(() => {
+  const root = document.getElementById('bcc-elementor-page');
+  if (!root) return;
+
+  const slides = Array.from(root.querySelectorAll('.hero-slide'));
+  const prev = root.querySelector('.hero-arrow.prev');
+  const next = root.querySelector('.hero-arrow.next');
+  if (!slides.length || !prev || !next) return;
+
+  let index = slides.findIndex(slide => slide.classList.contains('active'));
+  if (index < 0) index = 0;
+  let intervalId;
+
+  const showSlide = (newIndex) => {
+    slides[index].classList.remove('active');
+    index = (newIndex + slides.length) % slides.length;
+    slides[index].classList.add('active');
+  };
+
+  const startAutoRotate = () => {
+    clearInterval(intervalId);
+    intervalId = setInterval(() => showSlide(index + 1), 5000);
+  };
+
+  prev.addEventListener('click', () => {
+    showSlide(index - 1);
+    startAutoRotate();
+  });
+
+  next.addEventListener('click', () => {
+    showSlide(index + 1);
+    startAutoRotate();
+  });
+
+  startAutoRotate();
+})();
+</script>
+<script>
+(() => {
+  const root = document.getElementById('bcc-elementor-page');
+  if (!root) return;
+
+  const gallery = root.querySelector('.about-gallery');
+  if (!gallery) return;
+
+  const slides = Array.from(gallery.querySelectorAll('.about-gallery-slide'));
+  const prev = gallery.querySelector('.about-gallery-arrow.prev');
+  const next = gallery.querySelector('.about-gallery-arrow.next');
+  if (!slides.length || !prev || !next) return;
+
+  let index = slides.findIndex(slide => slide.classList.contains('active'));
+  if (index < 0) index = 0;
+
+  const showSlide = (newIndex) => {
+    slides[index].classList.remove('active');
+    index = (newIndex + slides.length) % slides.length;
+    slides[index].classList.add('active');
+  };
+
+  prev.addEventListener('click', () => showSlide(index - 1));
+  next.addEventListener('click', () => showSlide(index + 1));
+})();
+</script>

@@ -249,6 +249,12 @@ body { margin: 0; background: #FFFFFF; }
 .tt .visit .btn-line:hover { background: var(--mist); }
 .tt .hours { border-top: 1px solid var(--line); margin-top: 40px; }
 .tt .visit { align-items: start; scroll-margin-top: 78px; }
+.tt .vmap { margin-top: 32px; border-radius: 10px; overflow: hidden; background: var(--mist); aspect-ratio: 16 / 10; }
+.tt .vmap iframe { display: block; width: 100%; height: 100%; border: 0; }
+.tt .local { background: var(--mist); padding: 90px var(--g); }
+.tt .local .data { margin-bottom: 14px; }
+.tt .local .lede { max-width: 62ch; margin-top: 18px; }
+@media (max-width: 860px) { .tt .local { padding: 64px 18px; } }
 @media (max-width: 860px) { .tt .visit { scroll-margin-top: 64px; } }
 .tt .cform-card { display: grid; gap: 16px; padding: 36px; border-radius: 20px; background: var(--mist); border: 1px solid var(--line); scroll-margin-top: 100px; }
 @media (max-width: 860px) { .tt .cform-card { scroll-margin-top: 80px; } }
@@ -304,6 +310,10 @@ html.tt-js .tt .cform-nojs, .tt .cform-card.has-wpf .cform-nojs { display: none;
 .tt footer img { width: 92px; margin-bottom: 16px; }
 .tt footer .flogo { display: block; width: 150px; aspect-ratio: 1820 / 1456; overflow: hidden; margin-bottom: 16px; }
 .tt footer .flogo img { display: block; width: 109.89%; max-width: none; height: auto; margin: -14.505% 0 0 -5%; }
+.tt footer .fnap { font-style: normal; margin-top: 18px; line-height: 1.6; }
+.tt footer .fnap b { font-weight: 500; color: var(--white); }
+.tt footer .fnap a { text-decoration: underline; text-underline-offset: 3px; }
+.tt footer .fhours { margin-top: 12px; line-height: 1.6; }
 .tt footer h4 { font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--sand); margin-bottom: 14px; }
 .tt footer ul { list-style: none; display: grid; gap: 9px; }
 .tt footer a:hover { color: var(--white); }
@@ -912,67 +922,67 @@ html.tt-drawer-on .tt .tt-drawer { transform: none; }
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": [
+    "SportsActivityLocation",
+    "BarOrPub"
+  ],
+  "@id": "https://thebogeyclub.com/#business",
+  "name": "The Bogey Club",
+  "url": "https://thebogeyclub.com/",
+  "telephone": "+1-905-235-4653",
+  "description": "Indoor golf and golf simulator bar in Newmarket, Ontario, minutes from Aurora and East Gwillimbury: 4 Golfzon simulators, a licensed bar, karaoke and an upstairs private event space. The bar and staffed bays are open 9:00 am to 12:00 am daily, and 2 automated bays are open 24/7 (booked online). From $49.99 per bay per hour.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "17705 Leslie Street, Unit 5",
+    "addressLocality": "Newmarket",
+    "addressRegion": "ON",
+    "postalCode": "L3Y 3E3",
+    "addressCountry": "CA"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 44.0710029,
+    "longitude": -79.4322204
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "09:00",
+      "closes": "23:59"
+    }
+  ],
+  "priceRange": "$$",
+  "hasMap": "https://maps.google.com/maps?cid=12836280633204398024",
+  "image": "https://thebogeyclub.com/wp-content/uploads/2026/08/Main-Area.png",
+  "sameAs": [
+    "https://www.instagram.com/the.bogeyclub/",
+    "https://maps.google.com/maps?cid=12836280633204398024"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "AboutPage",
-      "@id": "https://thebogeyclub.com/about-us/#webpage",
-      "url": "https://thebogeyclub.com/about-us/",
-      "name": "About The Bogey Club | Newmarket's Indoor Golf Lounge",
-      "description": "The Bogey Club is a family-run indoor golf lounge in Newmarket, Ontario, started by four Kearley siblings: Golfzon simulators, two full bars, leagues, lessons and private events.",
-      "inLanguage": "en-CA",
-      "breadcrumb": {
-        "@id": "https://thebogeyclub.com/about-us/#breadcrumb"
+      "@type": "NewsArticle",
+      "headline": "'Everybody's hungry to golf': Kearley siblings bring virtual greens to Newmarket",
+      "url": "https://www.newmarkettoday.ca/local-news/everybodys-hungry-to-golf-kearley-siblings-bring-virtual-greens-to-newmarket-5151221",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Newmarket Today"
       },
       "about": {
         "@id": "https://thebogeyclub.com/#business"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://thebogeyclub.com/about-us/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://thebogeyclub.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "About us",
-          "item": "https://thebogeyclub.com/about-us/"
-        }
-      ]
-    },
-    {
-      "@type": [
-        "SportsActivityLocation",
-        "BarOrPub",
-        "EntertainmentBusiness"
-      ],
-      "@id": "https://thebogeyclub.com/#business",
-      "name": "The Bogey Club",
-      "url": "https://thebogeyclub.com/",
-      "telephone": "+1-905-235-4653",
-      "email": "golf@thebogeyclub.com",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "17705 Leslie Street, Unit 5",
-        "addressLocality": "Newmarket",
-        "addressRegion": "ON",
-        "postalCode": "L3Y 3E3",
-        "addressCountry": "CA"
-      },
-      "slogan": "Your handicap is welcome here.",
-      "subjectOf": {
-        "@type": "NewsArticle",
-        "headline": "'Everybody's hungry to golf': Kearley siblings bring virtual greens to Newmarket",
-        "url": "https://www.newmarkettoday.ca/local-news/everybodys-hungry-to-golf-kearley-siblings-bring-virtual-greens-to-newmarket-5151221",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Newmarket Today"
-        }
       }
     }
   ]
@@ -1081,7 +1091,7 @@ html.tt-drawer-on .tt .tt-drawer { transform: none; }
     <h2 id="tt-ab-diff-h" class="h-l">More than a simulator bar.</h2>
   </div>
   <ul class="ab-tiles">
-    <li><b>4</b><h3 class="h-m">Golfzon simulators</h3><p>Two TwoVision NX and two Vision Plus, with more than 300 courses and every shot measured.</p></li>
+    <li><b>4</b><h3 class="h-m">Golfzon simulators</h3><p>Two TwoVision NX and two Vision Plus, with 300+ courses on TwoVision NX, 200+ on Vision Plus, and every shot measured.</p></li>
     <li><b>24/7</b><h3 class="h-m">A hybrid club</h3><p>Two staffed bays on the bar side from 9 AM to midnight, and two automated bays you can book any time, day or night.</p></li>
     <li><b>2</b><h3 class="h-m">Full bars</h3><p>Cold beer on tap downstairs, plus an upstairs bar in our private event space.</p></li>
     <li><b>All</b><h3 class="h-m">Handicaps welcome</h3><p>Leagues, tournaments and private lessons for every level, and summer camps for young golfers.</p></li>
@@ -1138,7 +1148,9 @@ html.tt-drawer-on .tt .tt-drawer { transform: none; }
      ===================================================================== -->
 <div class="tt">
 <footer>
-  <div><span class="flogo"><img src="https://thebogeyclub.com/wp-content/uploads/2026/10/Full-Logo-White-Bogey-Club.png" width="2000" height="2000" loading="lazy" alt="The Bogey Club"></span><p>Newmarket's Golf Simulator Sports Bar &amp; Event Space</p></div>
+  <div><span class="flogo"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/Full-Logo-White-Bogey-Club-opt.webp" width="2000" height="2000" loading="lazy" alt="The Bogey Club logo"></span><p>Newmarket's Golf Simulator Sports Bar &amp; Event Space</p>
+    <address class="fnap"><b>The Bogey Club</b><br>17705 Leslie Street, Unit 5, Newmarket, ON L3Y 3E3, Canada<br><a href="tel:+19052354653">(905) 235-4653</a></address>
+    <p class="fhours">Bar and staffed bays: 9:00 am to 12:00 am daily<br>Automated bays: open 24/7 (booked online)</p></div>
   <div><h4>Play</h4><ul>
     <li><a href="https://thebogeyclub.golfbooking.ca/calendar.php">Book golf</a></li>
     <li><a href="https://thebogeyclub.com/our-simulators/">Our simulators</a></li>
@@ -1158,7 +1170,7 @@ html.tt-drawer-on .tt .tt-drawer { transform: none; }
   <div><h4>Newsletter</h4><p>Leagues, tournaments and club news.</p>
     <div class="news"><span>Existing newsletter widget goes here</span><b>Join</b></div>
   </div>
-  <div class="legal"><span>© <span data-tt-year>2026</span> The Bogey Club · 17705 Leslie St, Unit 5, Newmarket, ON L3Y 3E3</span><span><a href="https://thebogeyclub.com/privacy-policy/" data-tt-drawer="tt-privacy" aria-haspopup="dialog" aria-controls="tt-privacy">Privacy policy</a> · <a href="https://www.instagram.com/the.bogeyclub/" target="_blank" rel="noopener">Instagram</a></span></div>
+  <div class="legal"><span>© <span data-tt-year>2026</span> The Bogey Club</span><span><a href="https://thebogeyclub.com/privacy-policy/" data-tt-drawer="tt-privacy" aria-haspopup="dialog" aria-controls="tt-privacy">Privacy policy</a> · <a href="https://www.instagram.com/the.bogeyclub/" target="_blank" rel="noopener">Instagram</a></span></div>
 </footer>
 
 <!-- FAQs, shown in a slide-out panel from "FAQs & contact" (built from src/faq.json; the link still goes to /faqs/ without the script) -->
@@ -1184,7 +1196,7 @@ html.tt-drawer-on .tt .tt-drawer { transform: none; }
     <div class="ls-faq-list">
       <details><summary>Do I need to bring my own clubs?</summary><p>You're welcome to bring your own, and rental clubs are available at the club.</p></details>
       <details><summary>I&#x27;ve never played. Is that okay?</summary><p>Absolutely. Your handicap is welcome here, whatever it is. If you'd like a few pointers, <a href="https://thebogeyclub.com/meet-our-pro/">book a private lesson</a> with our pro, Andrew McDonald.</p></details>
-      <details><summary>What can we play?</summary><p>Choose from more than 300 courses, or warm up on the driving range, approach areas and putting green. Play stroke play, match play, scramble or skins.</p></details>
+      <details><summary>What can we play?</summary><p>Choose from 300+ courses on our TwoVision NX bays or 200+ on Vision Plus, or warm up on the driving range, approach areas and putting green. Play stroke play, match play, scramble or skins.</p></details>
       <details><summary>What simulators do you have?</summary><p>Four Golfzon simulators: two TwoVision NX and two Vision Plus. They measure every shot, including ball speed, launch, spin and carry.</p></details>
       <details><summary>Do you have leagues and lessons?</summary><p>Yes. Men's Night runs every Tuesday from November to April, The Bogey Cup is a new four-week tournament every month, and private lessons are one-on-one with Andrew McDonald, PGA of Canada. See <a href="https://thebogeyclub.com/leagues-and-events/">Leagues &amp; Events</a> and <a href="https://thebogeyclub.com/meet-our-pro/">Meet Our Pro</a>.</p></details>
     </div>

@@ -12,6 +12,15 @@ What was changed in code (this repo), what still needs doing in WordPress, and w
 
 ## 1. What changed in this release
 
+**Dec 7, 2026 (local search: "golf simulator near me", "indoor golf Newmarket / Aurora")**
+- One `LocalBusiness` block (`site/src/business.json`: SportsActivityLocation + BarOrPub, address, geo, hours, `$$`, Maps link, Instagram) on every page; no review or rating markup. AIOSEO keeps outputting WebSite, WebPage, Breadcrumb and Organization, so the pages no longer repeat those.
+- `FAQPage` moved from the homepage to `/faqs/`, built from the same `faq.json` as the visible questions.
+- Footer on every page: name, full address, tap-to-call phone and hours, written the same way everywhere.
+- Homepage: lede mentions indoor golf, golf simulator, Newmarket and Aurora; new "Indoor golf in Newmarket and Aurora" section; Google Map in the Visit section.
+- Alt text written from the actual photos on every page; course counts corrected (300+ TwoVision NX, 200+ Vision Plus).
+- New `/booking-confirmed/` page (noindex) that sends the GA4 event `simulator_booking_paid` once.
+- The custom-coded pages (Our Simulators, Karaoke, Private Events, Classic 2026) now live in `site/src/pages/` so they are versioned too.
+
 | Area | Change |
 | --- | --- |
 | Pricing in schema | Removed the outdated flat **$60/hour**. Added the real tiered rates as an `AggregateOffer` ($49.99–$69.99, per bay per hour, plus HST), with the four time bands matching the visible rates section. |
@@ -52,19 +61,18 @@ Activate it: **Plugins → All in One SEO → Activate**. Then:
    - the About Us page, while it's unpublished
    - attachment pages (Search Appearance → Media → Redirect attachment URLs → **Attachment Parent**)
 4. **Social Networks → Facebook:** set the default image to a photo of the club, so shared links show a picture.
-5. **Titles and descriptions** (done Nov 4; titles shortened to fit Google's 600-pixel limit): for each page, open it in WordPress, scroll to the **AIOSEO Settings** box, and paste these:
+5. **Titles and descriptions** (updated Dec 7 for "golf simulator near me", "indoor golf Newmarket" and "indoor golf Aurora"): for each page, open it in WordPress, scroll to the **AIOSEO Settings** box, and paste these. All titles are 60 characters or fewer and about 400 to 560 pixels in Google's font (Arial 20px). AIOSEO's own pixel meter reads wider than Google, so it may show some as slightly over 600; Google will still show them in full.
 
 | Page | SEO title | Meta description |
 | --- | --- | --- |
-| Home | `The Bogey Club \| Golf Simulator Bar in Newmarket` | `Four Golfzon simulators with two automated bays open 24/7, plus draft beer, cocktails, karaoke and private events in Newmarket. From $49.99 per bay per hour.` |
-| Our Simulators | `Golfzon Golf Simulators in Newmarket \| The Bogey Club` | `Play 300+ courses on Golfzon TwoVision NX and Vision Plus simulators in Newmarket. Up to 4 players a bay, two bays open 24/7. Book a bay online.` |
-| Private Events | `Party & Corporate Event Venue in Newmarket \| The Bogey Club` | `Birthdays, corporate events and team nights in our upstairs event space with its own full bar, golf simulators and karaoke. Newmarket, serving York Region.` |
-| Karaoke | `Karaoke in Newmarket \| The Bogey Club` | `Grab the mic at The Bogey Club in Newmarket. Book karaoke online and pair it with golf simulators, draft beer and cocktails.` |
-| Leagues & Events | `Golf Leagues & Men's Night in Newmarket \| The Bogey Club` | `Men's Night every Tuesday, The Bogey Cup monthly and The Bogey Club Classic. Indoor golf leagues on Golfzon simulators in Newmarket.` |
-| Meet Our Pro | `Private Golf Lessons in Newmarket \| PGA Pro \| The Bogey Club` | `Private golf lessons in Newmarket with Andrew McDonald, Associate Professional, PGA of Canada. One-on-one indoor lessons on Golfzon simulators for every level.` |
+| Home | `Golf Simulator & Indoor Golf in Newmarket \| The Bogey Club` | `Indoor golf in Newmarket with 4 Golfzon simulators, 24/7 bays, a full bar, karaoke and private events. Minutes from Aurora. Book a bay online.` |
+| Our Simulators | `Golf Simulators in Newmarket \| Golfzon Bays \| The Bogey Club` | `Golfzon TwoVision NX bays with 300+ courses, a moving floor and auto-tee, plus Vision Plus bays with 200+ courses, in Newmarket. Book a bay online.` |
+| Private Events | `Private Event & Party Venue in Newmarket \| The Bogey Club` | `Host birthdays, work parties and celebrations for 10 to 100 guests in Newmarket, with Golfzon simulators and a full bar. We reply within 24 hours.` |
+| Leagues & Events | `Indoor Golf Leagues in Newmarket \| The Bogey Club` | `Join Men's Night, a 24-week Tuesday indoor golf league in Newmarket, or play The Bogey Cup, a new monthly tournament on Golfzon simulators.` |
+| Karaoke | `Karaoke Bar in Newmarket \| The Bogey Club` | `Book our private karaoke room in Newmarket for 30 to 50 people: $50 an hour, Thursday to Saturday, 4 to 11:30 PM, with KaraFun songs and a full bar.` |
+| Meet Our Pro | `Golf Lessons in Newmarket \| The Bogey Club` | `Private golf lessons in Newmarket with Andrew McDonald, PGA of Canada. One-on-one indoor coaching on Golfzon simulators for every level of golfer.` |
 | FAQs | `FAQs: Hours, Pricing & Booking \| The Bogey Club Newmarket` | `Hours, bay rates, 24/7 automated bays, booking, food and drinks, kids and private events at The Bogey Club in Newmarket.` |
-
-The Karaoke description only says what is already on the site. Add specifics (rooms, group size, prices) once confirmed.
+| Booking confirmed | `You're booked! \| The Bogey Club` | Not needed. In **Advanced → Robots Setting**, turn off "Use Default Settings" and tick **No Index** (leave No Follow unticked). Check it is not in `page-sitemap.xml`. |
 
 ## 3. robots.txt
 

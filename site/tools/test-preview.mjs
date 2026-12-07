@@ -11,7 +11,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++;
 for (const [w, h] of [[1440, 900], [390, 844]]) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(url, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(600);
+  await p.goto(url, { waitUntil: 'load', timeout: 60000 }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(600);
   const r = await p.evaluate(() => ({
     bold: ['400', '500', '600', '700'].every(w => document.fonts.check(w + ' 20px Satoshi')) && [...document.fonts].some(f => f.family.replace(/"/g, '') === 'Satoshi' && f.status === 'loaded'),
     bodyFont: getComputedStyle(document.querySelector('.tt .lede')).fontFamily,

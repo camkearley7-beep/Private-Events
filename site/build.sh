@@ -23,12 +23,13 @@ for f in ('Satoshi-Variable.woff2',):
 if 'Satoshi-Variable.woff2' not in have:
     # Without Regular/Medium, keep body text on the system font rather than faking it with Bold.
     head = head.replace('</style>', "html .tt { --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }\n</style>", 1)
-schema = json.loads(src('schema.jsonld'))
-# homepage FAQPage, from the same src/faq.json that feeds the visible FAQs panel
-schema['@graph'].append({"@type": "FAQPage", "@id": "https://thebogeyclub.com/#faq", "isPartOf": {"@id": "https://thebogeyclub.com/#website"},
-  "mainEntity": [{"@type": "Question", "name": i["q"], "acceptedAnswer": {"@type": "Answer", "text": i["a"]}}
-                 for g in json.loads(src('faq.json')) for i in g['items']]})
-schema_tag = '<script type="application/ld+json">\n' + json.dumps(schema, indent=2, ensure_ascii=False) + '\n</script>\n'
+# Site-wide LocalBusiness block (src/business.json): the SAME block goes on every page.
+# AIOSEO already outputs WebSite, WebPage, BreadcrumbList and Organization, so the pages
+# only add what AIOSEO doesn't: this business node plus page-specific nodes (FAQs, events...).
+_biz = json.loads(src('business.json'))
+biz_tag = '<script type="application/ld+json">\n' + json.dumps(_biz, indent=2, ensure_ascii=False) + '\n</script>\n'
+schema_tag = biz_tag  # homepage: the business block only (the FAQPage lives on /faqs/)
+BIZ_REF = {"@id": _biz["@id"]}
 css, js = src('tt.css'), src('tt.js')
 header, home, footer = src('header.html'), src('home.html'), src('footer.html')
 # Hero video: paste the Media Library URL of the small H.264 .mp4 here once it's uploaded.
@@ -116,8 +117,8 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Bogey Club | Golf Simulator Sports Bar in Newmarket</title>
-<meta name="description" content="Four Golfzon simulators, two full bars, cold beer on tap, karaoke and private event space in Newmarket, Ontario. Book a bay or plan your party.">
+<title>Golf Simulator &amp; Indoor Golf in Newmarket | The Bogey Club</title>
+<meta name="description" content="Indoor golf in Newmarket with 4 Golfzon simulators, 24/7 bays, a full bar, karaoke and private events. Minutes from Aurora. Book a bay online.">
 <link rel="canonical" href="https://thebogeyclub.com/">
 <meta name="robots" content="noindex">
 {prev(head)}<style>
@@ -149,13 +150,13 @@ def full_page(img, fonts, extra_css='', robots='index, follow'):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Bogey Club | Golf Simulator Sports Bar in Newmarket</title>
-<meta name="description" content="Four Golfzon simulators, two full bars, cold beer on tap, karaoke and private event space in Newmarket, Ontario. Book a bay or plan your party.">
+<title>Golf Simulator &amp; Indoor Golf in Newmarket | The Bogey Club</title>
+<meta name="description" content="Indoor golf in Newmarket with 4 Golfzon simulators, 24/7 bays, a full bar, karaoke and private events. Minutes from Aurora. Book a bay online.">
 <link rel="canonical" href="https://thebogeyclub.com/">
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Bogey Club | Golf Simulator Sports Bar in Newmarket">
+<meta property="og:title" content="Golf Simulator &amp; Indoor Golf in Newmarket | The Bogey Club">
 <meta property="og:description" content="Four Golfzon simulators, two full bars, cold beer on tap, karaoke and private events in Newmarket, Ontario.">
 <meta property="og:url" content="https://thebogeyclub.com/">
 <meta property="og:image" content="https://thebogeyclub.com/wp-content/uploads/2026/08/Main-Area.png">
@@ -292,33 +293,20 @@ _faq_html = ('<section class="ls-faq" aria-labelledby="tt-ls-faq-h">\n  <div cla
     + '    </div>\n  </div>\n</section>')
 assert lessons.count('<!--LS:FAQ-->') == 1
 lessons, lessons_preview = (x.replace('<!--LS:FAQ-->', _faq_html) for x in (lessons, lessons_preview))
-_biz = next(n for n in schema['@graph'] if n.get('@id') == 'https://thebogeyclub.com/#business')
 _P = 'https://thebogeyclub.com/meet-our-pro/'
 _ls_schema = {"@context": "https://schema.org", "@graph": [
-  {"@type": "WebPage", "@id": _P + "#webpage", "url": _P,
-   "name": "Private Golf Lessons in Newmarket | Andrew McDonald, PGA of Canada | The Bogey Club",
-   "description": "Private golf lessons in Newmarket, Ontario with Andrew McDonald, Associate Professional, PGA of Canada. One-on-one indoor lessons on Golfzon simulators for every level.",
-   "inLanguage": "en-CA",
-   "about": {"@id": _P + "#lessons"}, "mainEntity": {"@id": _P + "#andrew"},
-   "primaryImageOfPage": "https://thebogeyclub.com/wp-content/uploads/2024/12/1000004121-scaled.jpg",
-   "breadcrumb": {"@id": _P + "#breadcrumb"}},
-  {"@type": "BreadcrumbList", "@id": _P + "#breadcrumb", "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thebogeyclub.com/"},
-    {"@type": "ListItem", "position": 2, "name": "Meet Our Pro", "item": _P}]},
-  {"@type": _biz["@type"], "@id": _biz["@id"], "name": _biz["name"], "url": "https://thebogeyclub.com/",
-   "telephone": _biz["telephone"], "email": _biz["email"], "address": _biz["address"]},
   {"@type": "Person", "@id": _P + "#andrew", "name": "Andrew McDonald",
-   "jobTitle": "Associate Professional, PGA of Canada", "image": "https://thebogeyclub.com/wp-content/uploads/2024/12/1000004121-scaled.jpg",
-   "email": "mailto:amcdonald@magnagolf.com", "knowsAbout": ["Golf instruction", "Golf swing technique", "Golf course strategy", "Mental game of golf"],
-   "memberOf": {"@type": "Organization", "name": "PGA of Canada"}, "worksFor": {"@id": _biz["@id"]}},
+   "jobTitle": "Associate Professional, PGA of Canada", "image": "https://thebogeyclub.com/wp-content/uploads/2026/11/1000004121-opt.webp",
+   "knowsAbout": ["Golf instruction", "Golf swing technique", "Golf course strategy", "Mental game of golf"],
+   "memberOf": {"@type": "Organization", "name": "PGA of Canada"}, "worksFor": BIZ_REF},
   {"@type": "Service", "@id": _P + "#lessons", "name": "Private golf lessons", "serviceType": "Golf lessons",
-   "url": _P, "provider": [{"@id": _P + "#andrew"}, {"@id": _biz["@id"]}],
+   "url": _P, "provider": [{"@id": _P + "#andrew"}, BIZ_REF],
    "areaServed": [{"@type": "City", "name": n} for n in ("Newmarket", "Aurora", "East Gwillimbury", "Bradford West Gwillimbury")] + [{"@type": "AdministrativeArea", "name": "York Region"}],
    "audience": {"@type": "Audience", "audienceType": "Golfers of every level, beginner to advanced"},
    "description": "One-on-one indoor golf lessons on Golfzon simulators with Andrew McDonald, PGA of Canada, covering technique, strategy and the mental game."},
   {"@type": "FAQPage", "@id": _P + "#faq", "mainEntity": [
     {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in _faq]}]}
-_ls_tag = '<script type="application/ld+json">\n' + json.dumps(_ls_schema, indent=2, ensure_ascii=False) + '\n</script>\n'
+_ls_tag = biz_tag + '<script type="application/ld+json">\n' + json.dumps(_ls_schema, indent=2, ensure_ascii=False) + '\n</script>\n'
 # Lessons page: the phone booking bar is a single "Book a lesson" button
 _dock0 = footer.index('<nav class="dock"'); _dock1 = footer.index('</nav>', _dock0) + len('</nav>')
 footer_ls = footer[:_dock0] + ('<nav class="dock solo" aria-label="Quick booking">\n'
@@ -342,7 +330,7 @@ if LESSON_FORM_ID:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Golf Lessons in Newmarket | Andrew McDonald, PGA of Canada | The Bogey Club</title>
+<title>Golf Lessons in Newmarket | The Bogey Club</title>
 <meta name="robots" content="noindex">
 {prev(head)}<style>
 html {{ scroll-behavior: smooth; }}
@@ -389,7 +377,7 @@ def build_page(key, label, body, graph, foot, title, form=None, contact=None):
         assert body.count('<!--PG:FORM-->') == 1
         body_prev = body.replace('<!--PG:FORM-->', form[2])
         body = body.replace('<!--PG:FORM-->', '[' + f'wpforms id="{form[0]}" title="false" description="false"' + ']')
-    tag = '<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False) + '\n</script>\n'
+    tag = biz_tag + (('<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False) + '\n</script>\n') if graph else '')
     _f = lambda f: f(foot).replace('<!--BCH:NEWSLETTER-->', '<!-- Existing newsletter signup form goes here -->')
     one = (f"<!-- THE BOGEY CLUB: {label} page. Paste this whole file into ONE Elementor HTML widget.\n"
            "     Page Settings > Page Layout = Elementor Canvas. Container: Full Width, padding 0. -->\n"
@@ -443,29 +431,20 @@ leagues = src('leagues.html')
 assert leagues.count('<!--LS:FAQ-->') == 1
 leagues = leagues.replace('<!--LS:FAQ-->', faq_section(_lg_faq, 'Golf leagues in Newmarket', _lg_link))
 build_page('LEAGUES', 'LEAGUES & EVENTS', leagues, [
-  {"@type": "WebPage", "@id": _LP + "#webpage", "url": _LP,
-   "name": "Golf Leagues & Tournaments in Newmarket | The Bogey Club",
-   "description": "Indoor golf leagues and tournaments in Newmarket: Men's Night, a 24-week Tuesday league (November to April), The Bogey Cup monthly tournament, and The Bogey Club Classic outdoor event.",
-   "inLanguage": "en-CA", "breadcrumb": {"@id": _LP + "#breadcrumb"}, "about": {"@id": "https://thebogeyclub.com/#business"}},
-  {"@type": "BreadcrumbList", "@id": _LP + "#breadcrumb", "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thebogeyclub.com/"},
-    {"@type": "ListItem", "position": 2, "name": "Leagues & Events", "item": _LP}]},
-  {"@type": _biz["@type"], "@id": _biz["@id"], "name": _biz["name"], "url": "https://thebogeyclub.com/",
-   "telephone": _biz["telephone"], "email": _biz["email"], "address": _biz["address"]},
   {"@type": "SportsEvent", "@id": _LP + "#mens-night", "name": "Men's Night '26–'27: The Bogey Club Indoor Golf League",
    "description": "A 24-week indoor golf league on Golfzon simulators: a different format every week, weekly prizes, two season titles and a Player of the Year race. 32 roster spots.",
    "sport": "Golf", "startDate": "2026-11-03T19:00:00-05:00", "endDate": "2027-04-27", "eventStatus": "https://schema.org/EventScheduled",
    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
    "eventSchedule": {"@type": "Schedule", "repeatFrequency": "P1W", "byDay": "https://schema.org/Tuesday", "startTime": "19:00",
                      "startDate": "2026-11-03", "endDate": "2027-04-27", "scheduleTimezone": "America/Toronto"},
-   "location": {"@id": _biz["@id"]}, "organizer": {"@id": _biz["@id"]},
-   "image": "https://thebogeyclub.com/wp-content/uploads/2026/08/Sim-People.jpg",
+   "location": BIZ_REF, "organizer": BIZ_REF,
+   "image": "https://thebogeyclub.com/wp-content/uploads/2026/11/Sim-People-opt.webp",
    "maximumAttendeeCapacity": 32,
    "offers": [{"@type": "Offer", "name": "One season", "price": "999", "priceCurrency": "CAD", "url": _GG, "availability": "https://schema.org/InStock"},
               {"@type": "Offer", "name": "Both seasons", "price": "1799", "priceCurrency": "CAD", "url": _GG, "availability": "https://schema.org/InStock"}]},
   faq_schema(_lg_faq, _LP)],
   solo_dock('#mens-night', 'Join Men\'s Night', '32 roster spots', 'dock-leagues'),
-  'Golf Leagues & Tournaments in Newmarket | The Bogey Club',
+  'Indoor Golf Leagues in Newmarket | The Bogey Club',
   contact='#tt-lg-form',
   form=('3352', 'tt-lg-form', '<div class="wpforms-container wpforms-container-full"><form class="wpforms-form" onsubmit="return false"><div class="wpforms-field-container">'
     + _mock('Name <span class="wpforms-required-label">*</span>', '<input type="text">', 'wpforms-one-half wpforms-first')
@@ -479,19 +458,87 @@ build_page('LEAGUES', 'LEAGUES & EVENTS', leagues, [
 # About us (/about-us/) -------------------------------------------------------
 _AP = 'https://thebogeyclub.com/about-us/'
 build_page('ABOUT', 'ABOUT US', src('about.html'), [
-  {"@type": "AboutPage", "@id": _AP + "#webpage", "url": _AP, "name": "About The Bogey Club | Newmarket's Indoor Golf Lounge",
-   "description": "The Bogey Club is a family-run indoor golf lounge in Newmarket, Ontario, started by four Kearley siblings: Golfzon simulators, two full bars, leagues, lessons and private events.",
-   "inLanguage": "en-CA", "breadcrumb": {"@id": _AP + "#breadcrumb"}, "about": {"@id": _biz["@id"]}},
-  {"@type": "BreadcrumbList", "@id": _AP + "#breadcrumb", "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thebogeyclub.com/"},
-    {"@type": "ListItem", "position": 2, "name": "About us", "item": _AP}]},
-  {"@type": _biz["@type"], "@id": _biz["@id"], "name": _biz["name"], "url": "https://thebogeyclub.com/",
-   "telephone": _biz["telephone"], "email": _biz["email"], "address": _biz["address"],
-   "slogan": "Your handicap is welcome here.",
-   "subjectOf": {"@type": "NewsArticle", "headline": "'Everybody's hungry to golf': Kearley siblings bring virtual greens to Newmarket",
-                 "url": "https://www.newmarkettoday.ca/local-news/everybodys-hungry-to-golf-kearley-siblings-bring-virtual-greens-to-newmarket-5151221",
-                 "publisher": {"@type": "Organization", "name": "Newmarket Today"}}}],
+  {"@type": "NewsArticle", "headline": "'Everybody's hungry to golf': Kearley siblings bring virtual greens to Newmarket",
+   "url": "https://www.newmarkettoday.ca/local-news/everybodys-hungry-to-golf-kearley-siblings-bring-virtual-greens-to-newmarket-5151221",
+   "publisher": {"@type": "Organization", "name": "Newmarket Today"}, "about": BIZ_REF}],
   footer, "About The Bogey Club | Newmarket's Indoor Golf Lounge")
+
+# FAQs (/faqs/) ------------------------------------------------------------------
+# The visible questions and the FAQPage schema both come from src/faq.json, so they always match.
+_FQ = 'https://thebogeyclub.com/faqs/'
+_faqs_body = ('<div class="tt">\n<style>.faqpage{max-width:820px;margin:0 auto;padding:clamp(96px,14vw,160px) 20px 72px}.faqpage h1{margin:0 0 .4em}'
+  '.faqpage .lede{margin:0 0 2em}.faqpage h2{margin:2.2em 0 .6em}.faqpage h3{margin:1.6em 0 .35em;font-size:1.15rem}.faqpage p{margin:0 0 .8em;line-height:1.6}</style>\n'
+  '<main id="main" class="faqpage tt-drawer-body">\n'
+  '<h1 class="h-l">FAQs: The Bogey Club, Newmarket\'s golf simulator bar</h1>\n'
+  '<p class="lede">Golf, food, events and everything in between at 17705 Leslie Street, Unit 5, Newmarket.</p>\n'
+  + ''.join('<h2>' + _hf.escape(g['group']) + '</h2>\n' + ''.join(f'<h3>{_hf.escape(i["q"])}</h3>\n<p>{_faq_link(i["a"])}</p>\n' for i in g['items']) for g in _fq)
+  + '<div class="tt-drawer-sum tt-drawer-ask">\n      <h3>Still have a question?</h3>\n'
+  '      <p>Call <a href="tel:+19052354653">(905) 235-4653</a>, email <a href="mailto:golf@thebogeyclub.com">golf@thebogeyclub.com</a>, '
+  'or <a href="https://thebogeyclub.com/#visit">send us a message</a>. We\'re at 17705 Leslie Street, Unit 5, Newmarket.</p>\n    </div>\n</main>\n</div>')
+_saved_header = header
+header = header.replace(' data-tt-drawer="tt-faq" aria-haspopup="dialog" aria-controls="tt-faq"', '')  # on /faqs/ the menu link is the page itself
+build_page('FAQS', 'FAQS', _faqs_body,
+  [{"@type": "FAQPage", "@id": _FQ + "#faq", "url": _FQ, "about": BIZ_REF, "mainEntity": [
+     {"@type": "Question", "name": i["q"], "acceptedAnswer": {"@type": "Answer", "text": i["a"]}} for g in _fq for i in g['items']]}],
+  footer, 'FAQs | The Bogey Club')
+header = _saved_header
+
+# Booking confirmed (/booking-confirmed/): GolfBooking sends paying customers here.
+# Not in any menu; set to noindex in AIOSEO. Fires the GA4 event simulator_booking_paid once.
+_bkc_body = """<div class="tt">
+<style>
+.tt .bkc { min-height: 62vh; display: grid; align-content: center; justify-items: center; text-align: center; padding: clamp(96px,14vw,150px) 20px 90px; background: var(--mist); }
+.tt .bkc .data { margin-bottom: 16px; }
+.tt .bkc .lede { margin: 18px auto 0; max-width: 52ch; }
+.tt .bkc .acts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
+.tt .bkc .btn-line { border-color: var(--pine); color: var(--pine); }
+</style>
+<main id="main" class="bkc">
+  <p class="data">Booking confirmed</p>
+  <h1 class="h-l">You're booked! See you on the tee</h1>
+  <p class="lede">Thanks for booking a bay at The Bogey Club, 17705 Leslie Street, Unit 5, Newmarket. Need to change something? Call us at <a href="tel:+19052354653">(905) 235-4653</a>.</p>
+  <div class="acts">
+    <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Bogey+Club%2C+17705+Leslie+St+Unit+5%2C+Newmarket%2C+ON+L3Y+3E3" target="_blank" rel="noopener">Get directions</a>
+    <a class="btn btn-line" href="https://thebogeyclub.com/">Back to the homepage</a>
+  </div>
+</main>
+</div>
+<script>
+/* GA4 conversion: fire simulator_booking_paid once per booking. Uses the site's existing
+   Google tag (Site Kit). A reload of this page in the same tab doesn't count it twice. */
+(function () {
+  var key = 'tbc_booking_paid:' + location.search;
+  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') { window.gtag = function () { window.dataLayer.push(arguments); }; }
+  window.gtag('event', 'simulator_booking_paid');
+})();
+</script>"""
+build_page('BOOKING-CONFIRMED', 'BOOKING CONFIRMED', _bkc_body, [], footer, "You're booked! | The Bogey Club")
+
+# Custom-coded pages (src/pages/): the live widget code, plus the site-wide business
+# block and the NAP footer appended at the end. Paste each into its page's HTML widget.
+NAP_FOOTER = """<footer class="bc-nap" aria-label="The Bogey Club location and hours">
+<style>
+.bc-nap { background: #233E31; color: rgba(255,255,255,.82); padding: 44px 20px 48px; text-align: center; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.65; }
+.bc-nap address { font-style: normal; margin: 0; }
+.bc-nap b { display: block; color: #fff; font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+.bc-nap a { color: #D7C9A4; text-decoration: underline; text-underline-offset: 3px; }
+.bc-nap p { margin: 12px 0 0; color: rgba(255,255,255,.82); }
+@media (max-width: 860px) { .bc-nap { padding-bottom: 110px; } }
+</style>
+<address><b>The Bogey Club</b>17705 Leslie Street, Unit 5, Newmarket, ON L3Y 3E3, Canada<br><a href="tel:+19052354653">(905) 235-4653</a></address>
+<p>Bar and staffed bays: 9:00 am to 12:00 am daily<br>Automated bays: open 24/7 (booked online)</p>
+</footer>
+"""
+for _name, _key, _nap in [('our-simulators', 'SIMULATORS', True), ('karaoke', 'KARAOKE', True),
+                          ('private-events', 'PRIVATE-EVENTS', True), ('the-bogey-club-classic-2026', 'CLASSIC-2026', False)]:
+    _c = (ROOT / 'src' / 'pages' / (_name + '.html')).read_text().rstrip() + '\n'
+    assert '"@type": "PostalAddress"' not in _c, _name + ': business schema already in the page code'
+    _c += ('\n' + NAP_FOOTER if _nap else '') + biz_tag
+    (dist / f'ELEMENTOR-PASTE-{_key}.txt').write_text(_c)
+# 2025 photo gallery (plain WordPress page): business block + footer for a Custom HTML block
+(dist / 'GALLERY-2025-ADD-THIS.txt').write_text(NAP_FOOTER + biz_tag)
 
 print('built dist/ (' + str(len(files)) + ' files + uploads/) and preview.html; fonts:', sorted(have))
 PY

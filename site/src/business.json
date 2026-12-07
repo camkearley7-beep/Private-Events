@@ -1,0 +1,37 @@
+{
+  "@context": "https://schema.org",
+  "@type": ["SportsActivityLocation", "BarOrPub"],
+  "@id": "https://thebogeyclub.com/#business",
+  "name": "The Bogey Club",
+  "url": "https://thebogeyclub.com/",
+  "telephone": "+1-905-235-4653",
+  "description": "Indoor golf and golf simulator bar in Newmarket, Ontario, minutes from Aurora and East Gwillimbury: 4 Golfzon simulators, a licensed bar, karaoke and an upstairs private event space. The bar and staffed bays are open 9:00 am to 12:00 am daily, and 2 automated bays are open 24/7 (booked online). From $49.99 per bay per hour.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "17705 Leslie Street, Unit 5",
+    "addressLocality": "Newmarket",
+    "addressRegion": "ON",
+    "postalCode": "L3Y 3E3",
+    "addressCountry": "CA"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 44.0710029,
+    "longitude": -79.4322204
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "09:00",
+      "closes": "23:59"
+    }
+  ],
+  "priceRange": "$$",
+  "hasMap": "https://maps.google.com/maps?cid=12836280633204398024",
+  "image": "https://thebogeyclub.com/wp-content/uploads/2026/08/Main-Area.png",
+  "sameAs": [
+    "https://www.instagram.com/the.bogeyclub/",
+    "https://maps.google.com/maps?cid=12836280633204398024"
+  ]
+}
