@@ -1628,14 +1628,14 @@ button.bc-faq-q:hover,
         <span class="bc-h-yel">The Bogey Club</span>
       </h1>
       <p id="bc-hero-sub">
-        Newmarket's best private venue for birthdays, corporate nights, holiday parties, and team celebrations. Golf simulators, full bar, easy planning, and a room your guests will actually remember.
+        Newmarket's best private venue for birthdays, corporate nights, holiday parties, team celebrations and any other event you have in mind. We do it all: golf simulators, full bar, easy planning, and a room your guests will actually remember.
       </p>
       <div class="bc-cta-row">
         <a href="#bc-form" class="bc-btn bc-btn-primary">Request Event Info &rarr;</a>
         <a href="#bc-why" class="bc-btn bc-btn-ghost">Why Book Here</a>
       </div>
       <div class="bc-hero-meta">
-        <span><i></i> Groups of 10 to 100</span>
+        <span><i></i> Groups of all sizes</span>
         <span><i></i> 24 hr response</span>
         <span><i></i> All skill levels welcome</span>
       </div>

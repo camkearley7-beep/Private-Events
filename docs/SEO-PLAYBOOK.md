@@ -67,7 +67,7 @@ Activate it: **Plugins → All in One SEO → Activate**. Then:
 | --- | --- | --- |
 | Home | `Golf Simulator & Indoor Golf in Newmarket \| The Bogey Club` | `Indoor golf in Newmarket with 4 Golfzon simulators, 24/7 bays, a full bar, karaoke and private events. Minutes from Aurora. Book a bay online.` |
 | Our Simulators | `Golf Simulators in Newmarket \| Golfzon Bays \| The Bogey Club` | `Golfzon TwoVision NX bays with 300+ courses, a moving floor and auto-tee, plus Vision Plus bays with 200+ courses, in Newmarket. Book a bay online.` |
-| Private Events | `Private Event & Party Venue in Newmarket \| The Bogey Club` | `Birthdays, corporate nights and holiday parties in Newmarket, with private golf simulators, your own bar staff and food and drink packages for your group.` |
+| Private Events | `Private Event & Party Venue in Newmarket \| The Bogey Club` | `Any event, any size, in Newmarket: birthdays, corporate nights and holiday parties with private golf simulators, your own bar staff and food packages.` |
 | Leagues & Events | `Indoor Golf Leagues in Newmarket \| The Bogey Club` | `Join Men's Night, a 24-week Tuesday indoor golf league in Newmarket, or play The Bogey Cup, a new monthly tournament on Golfzon simulators.` |
 | Karaoke | `Karaoke Bar in Newmarket \| The Bogey Club` | `Book our private karaoke room in Newmarket for 30 to 50 people: $50 an hour, Thursday to Saturday, 4 to 11:30 PM, with KaraFun songs and a full bar.` |
 | Meet Our Pro | `Golf Lessons in Newmarket \| The Bogey Club` | `Private golf lessons in Newmarket with Andrew McDonald, PGA of Canada. One-on-one indoor coaching on Golfzon simulators for every level of golfer.` |
