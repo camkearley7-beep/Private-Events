@@ -1642,6 +1642,7 @@ html:not(.bk-fonts) #bk-hero .bk-bgword, html:not(.bk-fonts) #bk-hero .bk-beams 
   "image": "https://thebogeyclub.com/wp-content/uploads/2026/08/Main-Area.png",
   "sameAs": [
     "https://www.instagram.com/the.bogeyclub/",
+    "https://www.facebook.com/profile.php?id=100087776086796",
     "https://maps.google.com/maps?cid=12836280633204398024"
   ]
 }
