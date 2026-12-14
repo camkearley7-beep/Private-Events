@@ -454,6 +454,27 @@ build_page('LEAGUES', 'LEAGUES & EVENTS', leagues, [
     + _mock('Message <span class="wpforms-required-label">*</span>', '<textarea></textarea>')
     + '</div><div class="wpforms-submit-container"><button type="submit" class="wpforms-submit">Send message</button></div></form></div>'))
 
+# Private events (/private-events/) ----------------------------------------------
+_PE = 'https://thebogeyclub.com/private-events/'
+_pe_faq = json.loads(src('events-faq.json'))
+def _pe_link(t):
+    t = _html.escape(t, quote=False)
+    return t.replace('(905) 235-4653', '<a href="tel:+19052354653">(905) 235-4653</a>')
+events = src('events.html')
+assert events.count('<!--LS:FAQ-->') == 1
+events = events.replace('<!--LS:FAQ-->', faq_section(_pe_faq, 'Private events in Newmarket', _pe_link))
+build_page('PRIVATE-EVENTS', 'PRIVATE EVENTS', events, [faq_schema(_pe_faq, _PE)],
+  solo_dock('#tt-pe-form', 'Plan your event', 'Reply within 24 hours', 'dock-events', ' data-tt-focus="#tt-pe-form"'),
+  'Private Event & Party Venue in Newmarket | The Bogey Club',
+  contact='#tt-pe-form',
+  form=('3129', 'tt-pe-form', '<div class="wpforms-container wpforms-container-full"><form class="wpforms-form" onsubmit="return false"><div class="wpforms-field-container">'
+    + _mock('Name <span class="wpforms-required-label">*</span>', '<input type="text">', 'wpforms-one-half wpforms-first')
+    + _mock('Email <span class="wpforms-required-label">*</span>', '<input type="email">', 'wpforms-one-half')
+    + _mock('Phone', '<input type="tel">', 'wpforms-one-half wpforms-first')
+    + _mock('Event date', '<input type="text">', 'wpforms-one-half')
+    + _mock('Tell us about your event', '<textarea></textarea>')
+    + '</div><div class="wpforms-submit-container"><button type="submit" class="wpforms-submit">Send inquiry</button></div></form></div>'))
+
 # About us (/about-us/): built and kept ready, but not linked from the menus while the club has no About page.
 # About us (/about-us/) -------------------------------------------------------
 _AP = 'https://thebogeyclub.com/about-us/'
@@ -533,7 +554,7 @@ NAP_FOOTER = """<footer class="bc-nap" aria-label="The Bogey Club location and h
 </footer>
 """
 for _name, _key, _nap in [('our-simulators', 'SIMULATORS', True), ('karaoke', 'KARAOKE', True),
-                          ('private-events', 'PRIVATE-EVENTS', True), ('the-bogey-club-classic-2026', 'CLASSIC-2026', False)]:
+                          ('the-bogey-club-classic-2026', 'CLASSIC-2026', False)]:
     _c = (ROOT / 'src' / 'pages' / (_name + '.html')).read_text().rstrip() + '\n'
     assert '"@type": "PostalAddress"' not in _c, _name + ': business schema already in the page code'
     _c += ('\n' + NAP_FOOTER if _nap else '') + biz_tag

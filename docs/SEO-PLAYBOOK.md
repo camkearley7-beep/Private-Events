@@ -8,7 +8,8 @@ What was changed in code (this repo), what still needs doing in WordPress, and w
 - **Not reachable from here:** the live site, WordPress admin, plugins, robots.txt, sitemaps, Google Search Console, GA4 and the Google Business Profile.
   - The work session's network blocks thebogeyclub.com, so the live site couldn't be audited directly. To allow it, add `thebogeyclub.com` under Network access in the environment settings.
   - Everything in sections 2–6 is step-by-step for you to do (about an hour), or for me once I have access.
-- **Not rebuilt yet:** Our Simulators, Private Events and Karaoke. These are the main landing pages for "golf simulator Newmarket", "private party venue Newmarket" and "corporate events Newmarket", so they're the biggest remaining opportunity (section 7).
+- **Private Events rebuilt (Dec 14):** now on the shared green/white template (`site/src/events.html` + `site/src/events-faq.json`), with event types, the spaces, a photo grid, the inquiry form (WPForms 3129) and an FAQ with FAQPage schema. No guest counts, no reviews or ratings.
+- **Not rebuilt yet:** Our Simulators and Karaoke. These are the main landing pages for "golf simulator Newmarket" and "karaoke Newmarket" (section 7).
 
 ## 1. What changed in this release
 
@@ -19,7 +20,7 @@ What was changed in code (this repo), what still needs doing in WordPress, and w
 - Homepage: lede mentions indoor golf, golf simulator, Newmarket and Aurora; new "Indoor golf in Newmarket and Aurora" section; Google Map in the Visit section.
 - Alt text written from the actual photos on every page; course counts corrected (300+ TwoVision NX, 200+ Vision Plus).
 - New `/booking-confirmed/` page (noindex) that sends the GA4 event `simulator_booking_paid` once.
-- The custom-coded pages (Our Simulators, Karaoke, Private Events, Classic 2026) now live in `site/src/pages/` so they are versioned too.
+- The custom-coded pages (Our Simulators, Karaoke, Classic 2026) now live in `site/src/pages/` so they are versioned too.
 
 | Area | Change |
 | --- | --- |
