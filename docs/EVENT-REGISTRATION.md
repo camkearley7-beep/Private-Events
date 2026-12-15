@@ -107,34 +107,25 @@ Partner's email, to put them side by side like the page preview.
 
 ### Settings → Notifications
 
+**From Email must be `golf@thebogeyclub.com`** on every notification, not
+"Site Administrator Email". With the admin address, no emails were delivered
+(found in testing, Dec 15).
+
 **Notification 1: to staff**
 - Send To: `golf@thebogeyclub.com,jake@thebogeyclub.com`
 - Subject: `New scramble team: {Your name} + {Partner's name}` (use **Show Smart Tags** to insert the fields)
+- From Email: `golf@thebogeyclub.com`
 - Reply-To: Your email
 - Message: `{all_fields}`
 
 **Notification 2: to the team** (click **Add New Notification**)
 - Send To: Your email, Partner's email (both smart tags, comma between)
-- From Name: `The Bogey Club`. Reply-To: `golf@thebogeyclub.com`
+- From Name: `The Bogey Club`. From Email: `golf@thebogeyclub.com`. Reply-To: `golf@thebogeyclub.com`
 - Subject: `You're registered: 2-Man Scramble at The Bogey Club`
-- Message:
-
-```
-Hi {Your name} and {Partner's name},
-
-You're registered for the 2-Man Scramble at The Bogey Club.
-
-When: play any time from December 28 to January 8
-Your requested time: {When would you like to play?}
-Paid: $160.00 for your team (1.5 hours of bay time, plus $50 into the cash pot)
-
-What's next: we'll book your bay and email you to confirm your tee time.
-Need to change it? Reply to this email or call (905) 235-4653.
-
-See you on the tee,
-The Bogey Club
-17705 Leslie Street, Unit 5, Newmarket, ON
-```
+- Message: paste all of `site/dist/EMAIL-SCRAMBLE-CONFIRMATION.txt` (a styled
+  HTML email: "You're in!", a details box, what's next, a Get directions
+  button). It already contains the smart tags for the names and requested
+  time. Preview: `site/review/email-scramble-confirmation.png`.
 
 ### Settings → Confirmations
 - Type: Message
