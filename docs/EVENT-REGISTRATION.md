@@ -103,7 +103,7 @@ Partner's email, to put them side by side like the page preview.
 ### Settings → Notifications
 
 **Notification 1: to staff**
-- Send To: `golf@thebogeyclub.com`
+- Send To: `golf@thebogeyclub.com,jake@thebogeyclub.com`
 - Subject: `New scramble team: {Your name} + {Partner's name}` (use **Show Smart Tags** to insert the fields)
 - Reply-To: Your email
 - Message: `{all_fields}`

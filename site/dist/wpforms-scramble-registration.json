@@ -102,7 +102,7 @@
       "notifications": {
         "1": {
           "notification_name": "Staff: new team",
-          "email": "golf@thebogeyclub.com",
+          "email": "golf@thebogeyclub.com,jake@thebogeyclub.com",
           "subject": "New scramble team: {field_id=\"1\"} + {field_id=\"4\"}",
           "sender_name": "The Bogey Club",
           "sender_address": "{admin_email}",
