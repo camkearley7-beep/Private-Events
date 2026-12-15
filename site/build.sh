@@ -395,7 +395,7 @@ def build_page(key, label, body, graph, foot, title, form=None, contact=None, sl
     assert one.count('[wpforms') == (1 if form and form[0] else 0) + sum(1 for t in slots if t[1])
     assert '<!--EV:' not in one
     if form and form[0]:
-        _i = one.index('[wpforms')
+        _i = one.index(f'[wpforms id="{form[0]}"')
         assert one.rfind(f'id="{form[1]}"', 0, _i) > one.rfind('</section>', 0, _i) and _i < one.index('<script>\n')
     (dist / f'ELEMENTOR-PASTE-{key}.html').write_text(one)
     (dist / f'ELEMENTOR-PASTE-{key}.txt').write_text(one)
@@ -430,7 +430,7 @@ _GG = 'https://www.golfgenius.com/register?league_id=13156352750042251586'
 _lg_faq = json.loads(src('leagues-faq.json'))
 # Winter event registration: the WPForms form number for each event (None = form not created yet;
 # the row then shows "call or email us to sign up"). See docs/EVENT-REGISTRATION.md.
-EVENT_FORMS = {'scramble': None, 'cups': None, 'mp-singles': None, 'mp-bestball': None, 'member': None}
+EVENT_FORMS = {'scramble': '3588', 'cups': None, 'mp-singles': None, 'mp-bestball': None, 'member': None}
 def _ev_note(name):
     return ('<div class="ev-pending"><p><b>Online registration opens soon.</b>To sign up now, call '
             '<a href="tel:+19052354653">(905) 235-4653</a> or email <a href="mailto:golf@thebogeyclub.com?subject='

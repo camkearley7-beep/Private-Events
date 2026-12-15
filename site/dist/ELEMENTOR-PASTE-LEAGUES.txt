@@ -1146,7 +1146,7 @@ body:has(.tt-one) { margin: 0; overflow-x: clip; }
         </div>
         <div class="ev-form ls-form" id="tt-ev-scramble-form">
           <p class="ev-form-h">2-Man Scramble · Dec 28 – Jan 8</p>
-          <div class="cform-slot"><div class="ev-pending"><p><b>Online registration opens soon.</b>To sign up now, call <a href="tel:+19052354653">(905) 235-4653</a> or email <a href="mailto:golf@thebogeyclub.com?subject=2-Man%20Scramble">golf@thebogeyclub.com</a>.</p></div></div>
+          <div class="cform-slot">[wpforms id="3588" title="false" description="false"]</div>
         </div>
       </div>
     </details>
