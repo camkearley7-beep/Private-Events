@@ -463,7 +463,7 @@ def _ev(eid, name, desc, start, end, offer=None):
     if offer: e["offers"] = offer
     return e
 _ev_graph = [
-  _ev('scrambles', '2-Man Scramble at The Bogey Club', "A two-person scramble on Golfzon simulators. Play your 1.5-hour round any time in the window; $50 of each team's entry goes into the cash pot.",
+  _ev('scrambles', '2-Man Scramble at The Bogey Club', "A two-person scramble on Golfzon simulators. Play your round any time in the window; $50 of each team's entry goes into the cash pot.",
       '2026-12-28', '2027-01-08', {"@type": "Offer", "name": "Team of two", "price": "160", "priceCurrency": "CAD", "url": _LP + "#scrambles", "availability": "https://schema.org/InStock"}),
   _ev('match-play-singles', 'Match Play: Singles', 'Net match play for 16 players, two weeks per round, with a qualifier to seed the bracket.', '2027-01-11', '2027-03-14'),
   _ev('match-play-best-ball', 'Match Play: 2-Man Best Ball', 'Net best ball match play for 16 teams of two, two weeks per round, with a qualifier to seed the bracket.', '2027-01-11', '2027-03-14'),

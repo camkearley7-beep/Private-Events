@@ -24,7 +24,7 @@ The rules we settled on:
 | Event | Row on Leagues page | Who registers | Spots | Closes | Price | Status |
 |---|---|---|---|---|---|---|
 | Men's Night Season 2 (Feb 9 – Apr 27) | None (Golf Genius link) | Player | See note | Feb 8 | Set in Golf Genius | Already online |
-| **2-Man Scramble** (Dec 28 – Jan 8) | `#scrambles` | Captain + partner | No limit | Jan 6, 11:59 pm | **$160 per team** (tournament entry with a 1.5-hour round + $50 cash pot) | **Live: WPForms form 3588** (tested Dec 15) |
+| **2-Man Scramble** (Dec 28 – Jan 8) | `#scrambles` | Captain + partner | No limit | Jan 6, 11:59 pm | **$160 per team** (tournament entry + $50 cash pot; staff book a 1.5-hour round) | **Live: WPForms form 3588** (tested Dec 15) |
 | 4-Man Scramble (Feb 5 – 14) | `#scrambles` | Captain + 3 | No limit | Feb 3 | Needed | Later |
 | 2-Man Scramble (Mar 19 – 28) | `#scrambles` | Captain + partner | No limit | Mar 17 | $160 per team? | Later |
 | Bogey Cups #2–#4 | `#bogey-cups` | Player, picks one or more cups | No limit | Day before each cup | Needed | Later |
