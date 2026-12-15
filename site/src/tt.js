@@ -500,8 +500,14 @@
       var d = location.hash && document.getElementById(location.hash.slice(1));
       if (d && d.classList.contains("ev")) { if (d.open) show(d); else d.open = true; }
     };
+    // After a form submits with a page reload, reopen the row that holds its confirmation or errors
+    var fromForm = function () {
+      var hit = evs.filter(function (d) { return d.querySelector(".wpforms-confirmation-container, .wpforms-confirmation-container-full, .wpforms-error-container, label.wpforms-error"); })[0];
+      if (hit) hit.open = true;
+    };
+    var start = function () { fromForm(); fromHash(); };
     window.addEventListener("hashchange", fromHash);
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fromHash); else fromHash();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   } catch (e) {}
 })();
 

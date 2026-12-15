@@ -1,0 +1,147 @@
+[
+  {
+    "fields": {
+      "1": {
+        "id": "1",
+        "type": "name",
+        "label": "Your name",
+        "format": "simple",
+        "description": "",
+        "required": "1",
+        "size": "large",
+        "simple_placeholder": "",
+        "css": "wpforms-one-half wpforms-first"
+      },
+      "2": {
+        "id": "2",
+        "type": "phone",
+        "label": "Your phone",
+        "format": "smart",
+        "description": "",
+        "required": "1",
+        "size": "large",
+        "placeholder": "",
+        "css": "wpforms-one-half"
+      },
+      "3": {
+        "id": "3",
+        "type": "email",
+        "label": "Your email",
+        "description": "",
+        "required": "1",
+        "size": "large",
+        "placeholder": "",
+        "css": ""
+      },
+      "4": {
+        "id": "4",
+        "type": "text",
+        "label": "Partner's name",
+        "description": "",
+        "required": "1",
+        "size": "large",
+        "placeholder": "",
+        "css": "wpforms-one-half wpforms-first"
+      },
+      "5": {
+        "id": "5",
+        "type": "email",
+        "label": "Partner's email",
+        "description": "",
+        "required": "1",
+        "size": "large",
+        "placeholder": "",
+        "css": "wpforms-one-half"
+      },
+      "6": {
+        "id": "6",
+        "type": "text",
+        "label": "When would you like to play?",
+        "description": "Any day from Dec 28 to Jan 8. We'll email you to confirm your tee time.",
+        "required": "1",
+        "size": "large",
+        "placeholder": "e.g. Sat Jan 2, around 2 pm",
+        "css": ""
+      },
+      "7": {
+        "id": "7",
+        "type": "payment-single",
+        "label": "2-Man Scramble entry (team of two)",
+        "description": "Includes 1.5 hours of bay time and $50 into the cash pot.",
+        "price": "160.00",
+        "format": "single",
+        "css": ""
+      },
+      "8": {
+        "id": "8",
+        "type": "payment-total",
+        "label": "Total",
+        "description": "",
+        "css": ""
+      },
+      "9": {
+        "id": "9",
+        "type": "stripe-credit-card",
+        "label": "Card",
+        "description": "",
+        "required": "1",
+        "size": "large",
+        "sublabel_position": "above",
+        "css": ""
+      }
+    },
+    "field_id": 10,
+    "settings": {
+      "form_title": "Scramble registration",
+      "form_desc": "",
+      "submit_text": "Register and pay $160",
+      "submit_text_processing": "Processing payment…",
+      "antispam": "1",
+      "ajax_submit": "1",
+      "notification_enable": "1",
+      "notifications": {
+        "1": {
+          "notification_name": "Staff: new team",
+          "email": "golf@thebogeyclub.com",
+          "subject": "New scramble team: {field_id=\"1\"} + {field_id=\"4\"}",
+          "sender_name": "The Bogey Club",
+          "sender_address": "{admin_email}",
+          "replyto": "{field_id=\"3\"}",
+          "message": "{all_fields}"
+        },
+        "2": {
+          "notification_name": "Team confirmation",
+          "email": "{field_id=\"3\"},{field_id=\"5\"}",
+          "subject": "You're registered: 2-Man Scramble at The Bogey Club",
+          "sender_name": "The Bogey Club",
+          "sender_address": "{admin_email}",
+          "replyto": "golf@thebogeyclub.com",
+          "message": "Hi {field_id=\"1\"} and {field_id=\"4\"},\n\nYou're registered for the 2-Man Scramble at The Bogey Club.\n\nWhen: play any time from December 28 to January 8\nYour requested time: {field_id=\"6\"}\nPaid: $160.00 for your team (1.5 hours of bay time, plus $50 into the cash pot)\n\nWhat's next: we'll book your bay and email you to confirm your tee time.\nNeed to change it? Reply to this email or call (905) 235-4653.\n\nSee you on the tee,\nThe Bogey Club\n17705 Leslie Street, Unit 5, Newmarket, ON"
+        }
+      },
+      "confirmations": {
+        "1": {
+          "name": "Default Confirmation",
+          "type": "message",
+          "message": "<p><strong>You're in!</strong> We've emailed you and {field_id=\"4\"} a confirmation, and we'll be in touch shortly to confirm your tee time.</p>",
+          "message_scroll": "1",
+          "page": "",
+          "redirect": ""
+        }
+      }
+    },
+    "payments": {
+      "stripe": {
+        "enable": "1",
+        "enable_one_time": "1",
+        "payment_description": "2-Man Scramble, Dec 28 - Jan 8",
+        "receipt_email": "3",
+        "customer_email": "3",
+        "customer_name": "1"
+      }
+    },
+    "meta": {
+      "template": "blank"
+    }
+  }
+]

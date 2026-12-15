@@ -48,6 +48,22 @@ earlier tee times). Confirm which number is right before Season 2 opens.
 
 ## 3. Build the Scramble form
 
+### Fastest: import the ready-made form
+
+1. **WPForms → Tools → Import**. Under **WPForms Import**, choose
+   `site/dist/wpforms-scramble-registration.json` and click **Import**.
+2. Open the new **Scramble registration** form and check it against the
+   settings below: the fields, **Payments → Stripe**, both **Notifications**
+   and the **Confirmation**. Turn on **Settings → General → Enable AJAX form
+   submission** if it's off (it keeps the "You're in!" message inside the
+   Scrambles row instead of reloading the page).
+3. Set **Form Locker** yourself (the import doesn't include it).
+4. **Save**.
+
+If the import fails or something is missing, build it by hand:
+
+### By hand
+
 **WPForms → Add New**, name it `Scramble registration`, choose **Blank Form**.
 
 ### Fields, in this order
@@ -71,6 +87,7 @@ Partner's email, to put them side by side like the page preview.
 ### Settings → General
 - **Submit Button Text:** `Register and pay $160`
 - **Submit Button Processing Text:** `Processing payment…`
+- **Advanced → Enable AJAX form submission:** on
 
 ### Payments → Stripe
 - **Enable one-time payments:** on
