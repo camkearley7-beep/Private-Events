@@ -450,7 +450,7 @@ _ev_slots = [
       _mock('2-Man Scramble entry (team of two)', '<input type="text" value="$160.00" readonly>', 'wpforms-one-half wpforms-first'),
       _mock('HST (13%)', '<input type="text" value="$20.80" readonly>', 'wpforms-one-half'),
       _mock('Total', '<input type="text" value="$180.80" readonly>'),
-      _mock('Card', '<input type="text" placeholder="Card number   MM / YY   CVC">')], 'Register and pay $180.80'),
+      _mock('Card', '<input type="text" placeholder="Card number   MM / YY   CVC">')], 'Register'),
    _ev_note('2-Man Scramble')),
   ('<!--EV:cups-->', EVENT_FORMS['cups'], _ev_note('Bogey Cup'), _ev_note('Bogey Cup')),
   ('<!--EV:mp-singles-->', EVENT_FORMS['mp-singles'], _ev_note('Match Play Singles'), _ev_note('Match Play Singles')),

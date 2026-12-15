@@ -103,7 +103,7 @@
     "settings": {
       "form_title": "Scramble registration",
       "form_desc": "",
-      "submit_text": "Register and pay $180.80",
+      "submit_text": "Register",
       "submit_text_processing": "Processing payment…",
       "antispam": "1",
       "ajax_submit": "1",

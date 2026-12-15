@@ -91,7 +91,7 @@ on Your name and Partner's name, and `wpforms-one-half` on Your phone and
 Partner's email, to put them side by side like the page preview.
 
 ### Settings → General
-- **Submit Button Text:** `Register and pay $180.80`
+- **Submit Button Text:** `Register`
 - **Submit Button Processing Text:** `Processing payment…`
 - **Advanced → Enable AJAX form submission:** on
 
