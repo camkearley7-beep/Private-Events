@@ -24,7 +24,7 @@ The rules we settled on:
 | Event | Row on Leagues page | Who registers | Spots | Closes | Price | Status |
 |---|---|---|---|---|---|---|
 | Men's Night Season 2 (Feb 9 – Apr 27) | None (Golf Genius link) | Player | See note | Feb 8 | Set in Golf Genius | Already online |
-| **2-Man Scramble** (Dec 28 – Jan 8) | `#scrambles` | Captain + partner | No limit | Jan 6, 11:59 pm | **$160 per team** ($110 bay time + $50 cash pot) | **Ready to set up** |
+| **2-Man Scramble** (Dec 28 – Jan 8) | `#scrambles` | Captain + partner | No limit | Jan 6, 11:59 pm | **$160 per team** ($110 bay time + $50 cash pot) | **Live: WPForms form 3588** (tested Dec 15) |
 | 4-Man Scramble (Feb 5 – 14) | `#scrambles` | Captain + 3 | No limit | Feb 3 | Needed | Later |
 | 2-Man Scramble (Mar 19 – 28) | `#scrambles` | Captain + partner | No limit | Mar 17 | $160 per team? | Later |
 | Bogey Cups #2–#4 | `#bogey-cups` | Player, picks one or more cups | No limit | Day before each cup | Needed | Later |
@@ -45,6 +45,11 @@ earlier tee times). Confirm which number is right before Season 2 opens.
 4. Turn on **Test Mode** while you set up the first form. Test card:
    `4242 4242 4242 4242`, any future expiry date, any CVC.
 5. Turn Test Mode **off** before the page goes live.
+6. **After switching Test Mode on or off, click Save Settings and flush the
+   GoDaddy cache** (admin bar → GoDaddy Quick Links → Flush Cache). Until the
+   cache is flushed, the page keeps loading Stripe in the old mode: a test card
+   on a live page fails with "Your request was in live mode, but used a known
+   test card".
 
 ## 3. Build the Scramble form
 
