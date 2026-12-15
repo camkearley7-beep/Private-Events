@@ -24,7 +24,7 @@ The rules we settled on:
 | Event | Row on Leagues page | Who registers | Spots | Closes | Price | Status |
 |---|---|---|---|---|---|---|
 | Men's Night Season 2 (Feb 9 – Apr 27) | None (Golf Genius link) | Player | See note | Feb 8 | Set in Golf Genius | Already online |
-| **2-Man Scramble** (Dec 28 – Jan 8) | `#scrambles` | Captain + partner | No limit | Jan 6, 11:59 pm | **$160 per team** (tournament entry + $50 cash pot; staff book a 1.5-hour round) | **Live: WPForms form 3588** (tested Dec 15) |
+| **2-Man Scramble** (Dec 28 – Jan 8) | `#scrambles` | Captain + partner | No limit | Jan 6, 11:59 pm | **$160 + 13% HST per team ($180.80)** (tournament entry + $50 cash pot; staff book a 1.5-hour round) | **Live: WPForms form 3588** (tested Dec 15) |
 | 4-Man Scramble (Feb 5 – 14) | `#scrambles` | Captain + 3 | No limit | Feb 3 | Needed | Later |
 | 2-Man Scramble (Mar 19 – 28) | `#scrambles` | Captain + partner | No limit | Mar 17 | $160 per team? | Later |
 | Bogey Cups #2–#4 | `#bogey-cups` | Player, picks one or more cups | No limit | Day before each cup | Needed | Later |
@@ -82,6 +82,7 @@ If the import fails or something is missing, build it by hand:
 | 5 | Email | Partner's email | Required |
 | 6 | Single Line Text | When would you like to play? | Required. Placeholder: `e.g. Sat Jan 2, around 2 pm`. Description: `Any day from Dec 28 to Jan 8. We'll email you to confirm your tee time.` |
 | 7 | Single Item (Payment Fields) | 2-Man Scramble entry (team of two) | Item Price: `160.00`. Item type: Pre-defined |
+| 7b | Single Item (Payment Fields) | HST (13%) | Item Price: `20.80`. Item type: Pre-defined. Put it right after the entry, above Total |
 | 8 | Total (Payment Fields) | Total | |
 | 9 | Stripe Credit Card (Payment Fields) | Card | Required |
 
@@ -90,7 +91,7 @@ on Your name and Partner's name, and `wpforms-one-half` on Your phone and
 Partner's email, to put them side by side like the page preview.
 
 ### Settings → General
-- **Submit Button Text:** `Register and pay $160`
+- **Submit Button Text:** `Register and pay $180.80`
 - **Submit Button Processing Text:** `Processing payment…`
 - **Advanced → Enable AJAX form submission:** on
 
@@ -104,6 +105,11 @@ Partner's email, to put them side by side like the page preview.
 - **Form scheduling:** end date `January 6, 2027, 11:59 pm`.
   Closed message: `Registration for the 2-Man Scramble is closed. Call (905) 235-4653 and we'll see if we can still fit you in.`
 - **Entry limit:** none (no cap on scramble teams).
+
+**HST:** prices are shown as "+ HST" and 13% HST is charged on top, as its own
+"HST (13%)" line in the form (fixed amount, since the entry price is fixed).
+For a new event price, set the HST line to 13% of it. Ask your accountant
+whether HST applies to the cash-pot portion.
 
 ### Settings → Notifications
 
@@ -151,7 +157,7 @@ to sign up."
    addresses and the test card.
 2. Check: both emails arrive, the staff email arrives, the entry shows in
    **WPForms → Entries**, and the payment shows in **WPForms → Payments**.
-3. Delete the test entry, turn Test Mode off, and do one real $160
+3. Delete the test entry, turn Test Mode off, and do one real $180.80
    registration if you want to be sure live payments work (refund it in Stripe).
 
 ## 6. Staff routine

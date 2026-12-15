@@ -447,8 +447,10 @@ _ev_slots = [
       _mock("Partner's name" + _R, '<input type="text">', 'wpforms-one-half wpforms-first'),
       _mock("Partner's email" + _R, '<input type="email">', 'wpforms-one-half'),
       _mock('When would you like to play?' + _R, '<input type="text" placeholder="e.g. Sat Jan 2, around 2 pm">'),
-      _mock('Total', '<input type="text" value="$160.00" readonly>'),
-      _mock('Card', '<input type="text" placeholder="Card number   MM / YY   CVC">')], 'Register and pay $160'),
+      _mock('2-Man Scramble entry (team of two)', '<input type="text" value="$160.00" readonly>', 'wpforms-one-half wpforms-first'),
+      _mock('HST (13%)', '<input type="text" value="$20.80" readonly>', 'wpforms-one-half'),
+      _mock('Total', '<input type="text" value="$180.80" readonly>'),
+      _mock('Card', '<input type="text" placeholder="Card number   MM / YY   CVC">')], 'Register and pay $180.80'),
    _ev_note('2-Man Scramble')),
   ('<!--EV:cups-->', EVENT_FORMS['cups'], _ev_note('Bogey Cup'), _ev_note('Bogey Cup')),
   ('<!--EV:mp-singles-->', EVENT_FORMS['mp-singles'], _ev_note('Match Play Singles'), _ev_note('Match Play Singles')),
@@ -464,7 +466,7 @@ def _ev(eid, name, desc, start, end, offer=None):
     return e
 _ev_graph = [
   _ev('scrambles', '2-Man Scramble at The Bogey Club', "A two-person scramble on Golfzon simulators. Play your round any time in the window; $50 of each team's entry goes into the cash pot.",
-      '2026-12-28', '2027-01-08', {"@type": "Offer", "name": "Team of two", "price": "160", "priceCurrency": "CAD", "url": _LP + "#scrambles", "availability": "https://schema.org/InStock"}),
+      '2026-12-28', '2027-01-08', {"@type": "Offer", "name": "Team of two", "price": "160", "priceCurrency": "CAD", "priceSpecification": {"@type": "PriceSpecification", "price": "160", "priceCurrency": "CAD", "valueAddedTaxIncluded": False}, "url": _LP + "#scrambles", "availability": "https://schema.org/InStock"}),
   _ev('match-play-singles', 'Match Play: Singles', 'Net match play for 16 players, two weeks per round, with a qualifier to seed the bracket.', '2027-01-11', '2027-03-14'),
   _ev('match-play-best-ball', 'Match Play: 2-Man Best Ball', 'Net best ball match play for 16 teams of two, two weeks per round, with a qualifier to seed the bracket.', '2027-01-11', '2027-03-14'),
   _ev('member-member', 'Member Member: The Bogey Club Winter Finale', 'The season finale for 8 teams of two in 2 flights, with 36 holes guaranteed. Open to everyone.', '2027-05-01', '2027-05-01'),
