@@ -365,7 +365,7 @@ def solo_dock(href, label, small, cta, extra=''):
     return footer[:_dock0] + ('<nav class="dock solo" aria-label="Quick booking">\n'
         f'  <a href="{href}"{extra} data-tt-cta="{cta}">{label}<small>{small}</small></a>\n</nav>') + footer[_dock1:]
 
-def build_page(key, label, body, graph, foot, title, form=None, contact=None):
+def build_page(key, label, body, graph, foot, title, form=None, contact=None, slots=()):
     # contact = an in-page target: the header's Contact links jump there instead of the homepage form
     hdr = header
     if contact:
@@ -373,9 +373,14 @@ def build_page(key, label, body, graph, foot, title, form=None, contact=None):
         hdr = hdr.replace('href="https://thebogeyclub.com/#visit"', f'href="{contact}" data-tt-focus="{contact}"')
     # form = (form id, form-box id, preview mock): the WPForms shortcode goes in the page's form slot
     body_prev = body
+    # slots = more WPForms forms on the same page: (token, form id or None, preview mock, note shown until the form exists)
+    for tok, fid, mock, note in slots:
+        assert body.count(tok) == 1, tok
+        body_prev = body_prev.replace(tok, mock)
+        body = body.replace(tok, ('[' + f'wpforms id="{fid}" title="false" description="false"' + ']') if fid else note)
     if form:
         assert body.count('<!--PG:FORM-->') == 1
-        body_prev = body.replace('<!--PG:FORM-->', form[2])
+        body_prev = body_prev.replace('<!--PG:FORM-->', form[2])
         # form[0] None = the WPForms form isn't created yet: the live page shows form[3] (a "call or email us" note)
         body = body.replace('<!--PG:FORM-->', ('[' + f'wpforms id="{form[0]}" title="false" description="false"' + ']') if form[0] else form[3])
     tag = biz_tag + (('<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False) + '\n</script>\n') if graph else '')
@@ -387,7 +392,8 @@ def build_page(key, label, body, graph, foot, title, form=None, contact=None):
     one = one.replace(IMG_LIVE + '/bogey-club-logo.png', _logo)
     one = _fontify(one)
     assert '<!--LS:' not in one and '<!--PG:' not in one
-    assert one.count('[wpforms') == (1 if form and form[0] else 0)
+    assert one.count('[wpforms') == (1 if form and form[0] else 0) + sum(1 for t in slots if t[1])
+    assert '<!--EV:' not in one
     if form and form[0]:
         _i = one.index('[wpforms')
         assert one.rfind(f'id="{form[1]}"', 0, _i) > one.rfind('</section>', 0, _i) and _i < one.index('<script>\n')
@@ -422,6 +428,47 @@ body {{ margin: 0; background: #FFFFFF; }}
 _LP = 'https://thebogeyclub.com/leagues-and-events/'
 _GG = 'https://www.golfgenius.com/register?league_id=13156352750042251586'
 _lg_faq = json.loads(src('leagues-faq.json'))
+# Winter event registration: the WPForms form number for each event (None = form not created yet;
+# the row then shows "call or email us to sign up"). See docs/EVENT-REGISTRATION.md.
+EVENT_FORMS = {'scramble': None, 'cups': None, 'mp-singles': None, 'mp-bestball': None, 'member': None}
+def _ev_note(name):
+    return ('<div class="ev-pending"><p><b>Online registration opens soon.</b>To sign up now, call '
+            '<a href="tel:+19052354653">(905) 235-4653</a> or email <a href="mailto:golf@thebogeyclub.com?subject='
+            + _q(name) + '">golf@thebogeyclub.com</a>.</p></div>')
+def _ev_mock(fields, button):
+    return ('<div class="wpforms-container wpforms-container-full"><form class="wpforms-form" onsubmit="return false"><div class="wpforms-field-container">'
+            + ''.join(fields) + f'</div><div class="wpforms-submit-container"><button type="submit" class="wpforms-submit">{button}</button></div></form></div>')
+_R = ' <span class="wpforms-required-label">*</span>'
+_ev_slots = [
+  ('<!--EV:scramble-->', EVENT_FORMS['scramble'], _ev_mock([
+      _mock('Your name' + _R, '<input type="text">', 'wpforms-one-half wpforms-first'),
+      _mock('Your phone' + _R, '<input type="tel">', 'wpforms-one-half'),
+      _mock('Your email' + _R, '<input type="email">'),
+      _mock("Partner's name" + _R, '<input type="text">', 'wpforms-one-half wpforms-first'),
+      _mock("Partner's email" + _R, '<input type="email">', 'wpforms-one-half'),
+      _mock('When would you like to play?' + _R, '<input type="text" placeholder="e.g. Sat Jan 2, around 2 pm">'),
+      _mock('Total', '<input type="text" value="$160.00" readonly>'),
+      _mock('Card', '<input type="text" placeholder="Card number   MM / YY   CVC">')], 'Register and pay $160'),
+   _ev_note('2-Man Scramble')),
+  ('<!--EV:cups-->', EVENT_FORMS['cups'], _ev_note('Bogey Cup'), _ev_note('Bogey Cup')),
+  ('<!--EV:mp-singles-->', EVENT_FORMS['mp-singles'], _ev_note('Match Play Singles'), _ev_note('Match Play Singles')),
+  ('<!--EV:mp-bestball-->', EVENT_FORMS['mp-bestball'], _ev_note('Match Play 2-Man Best Ball'), _ev_note('Match Play 2-Man Best Ball')),
+  ('<!--EV:member-->', EVENT_FORMS['member'], _ev_note('Member Member'), _ev_note('Member Member')),
+]
+def _ev(eid, name, desc, start, end, offer=None):
+    e = {"@type": "SportsEvent", "@id": _LP + "#" + eid, "name": name, "description": desc, "sport": "Golf",
+         "startDate": start, "endDate": end, "eventStatus": "https://schema.org/EventScheduled",
+         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": BIZ_REF, "organizer": BIZ_REF,
+         "url": _LP + "#" + eid}
+    if offer: e["offers"] = offer
+    return e
+_ev_graph = [
+  _ev('scrambles', '2-Man Scramble at The Bogey Club', "A two-person scramble on Golfzon simulators. Play your 1.5-hour round any time in the window; $50 of each team's entry goes into the cash pot.",
+      '2026-12-28', '2027-01-08', {"@type": "Offer", "name": "Team of two", "price": "160", "priceCurrency": "CAD", "url": _LP + "#scrambles", "availability": "https://schema.org/InStock"}),
+  _ev('match-play-singles', 'Match Play: Singles', 'Net match play for 16 players, two weeks per round, with a qualifier to seed the bracket.', '2027-01-11', '2027-03-14'),
+  _ev('match-play-best-ball', 'Match Play: 2-Man Best Ball', 'Net best ball match play for 16 teams of two, two weeks per round, with a qualifier to seed the bracket.', '2027-01-11', '2027-03-14'),
+  _ev('member-member', 'Member Member: The Bogey Club Winter Finale', 'The season finale for 8 teams of two in 2 flights, with 36 holes guaranteed. Open to everyone.', '2027-05-01', '2027-05-01'),
+]
 def _lg_link(t):
     t = _html.escape(t, quote=False)
     t = t.replace('(905) 235-4653', '<a href="tel:+19052354653">(905) 235-4653</a>')
@@ -443,10 +490,11 @@ build_page('LEAGUES', 'LEAGUES & EVENTS', leagues, [
    "maximumAttendeeCapacity": 32,
    "offers": [{"@type": "Offer", "name": "One season", "price": "999", "priceCurrency": "CAD", "url": _GG, "availability": "https://schema.org/InStock"},
               {"@type": "Offer", "name": "Both seasons", "price": "1799", "priceCurrency": "CAD", "url": _GG, "availability": "https://schema.org/InStock"}]},
+  *_ev_graph,
   faq_schema(_lg_faq, _LP)],
-  solo_dock('#mens-night', 'Join Men\'s Night', '32 roster spots', 'dock-leagues'),
+  solo_dock('#register', 'Register for an event', 'Scrambles, cups, match play', 'dock-leagues'),
   'Indoor Golf Leagues in Newmarket | The Bogey Club',
-  contact='#tt-lg-form',
+  contact='#tt-lg-form', slots=_ev_slots,
   form=('3352', 'tt-lg-form', '<div class="wpforms-container wpforms-container-full"><form class="wpforms-form" onsubmit="return false"><div class="wpforms-field-container">'
     + _mock('Name <span class="wpforms-required-label">*</span>', '<input type="text">', 'wpforms-one-half wpforms-first')
     + _mock('Email <span class="wpforms-required-label">*</span>', '<input type="email">', 'wpforms-one-half')
@@ -475,38 +523,6 @@ build_page('PRIVATE-EVENTS', 'PRIVATE EVENTS', events, [faq_schema(_pe_faq, _PE)
     + _mock('Event date', '<input type="text">', 'wpforms-one-half')
     + _mock('Tell us about your event', '<textarea></textarea>')
     + '</div><div class="wpforms-submit-container"><button type="submit" class="wpforms-submit">Send inquiry</button></div></form></div>'))
-
-# Scrambles (/scrambles/): online registration (WPForms + Stripe). Set SCRAMBLE_FORM_ID once the form exists.
-SCRAMBLE_FORM_ID = None
-_SC = 'https://thebogeyclub.com/scrambles/'
-_sc_faq = json.loads(src('scrambles-faq.json'))
-scr = src('scrambles.html')
-assert scr.count('<!--LS:FAQ-->') == 1
-scr = scr.replace('<!--LS:FAQ-->', faq_section(_sc_faq, 'Golf scrambles in Newmarket', _lg_link))
-_sc_pending = ('<div class="sc-pending"><p><b>Online registration opens shortly.</b>To sign up your team now, call '
-               '<a href="tel:+19052354653">(905) 235-4653</a> or email <a href="mailto:golf@thebogeyclub.com?subject=2-Man%20Scramble">golf@thebogeyclub.com</a>.</p></div>')
-build_page('SCRAMBLES', 'SCRAMBLES', scr, [
-  {"@type": "SportsEvent", "@id": _SC + "#2-man-dec", "name": "2-Man Scramble at The Bogey Club",
-   "description": "A two-person scramble on Golfzon simulators. Play your 1.5-hour round any time from December 28 to January 8; $50 of each team's entry goes into the cash pot.",
-   "sport": "Golf", "startDate": "2026-12-28", "endDate": "2027-01-08", "eventStatus": "https://schema.org/EventScheduled",
-   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": BIZ_REF, "organizer": BIZ_REF,
-   "image": "https://thebogeyclub.com/wp-content/uploads/2026/11/Sim-People-opt.webp",
-   "offers": {"@type": "Offer", "name": "Team of two", "price": "160", "priceCurrency": "CAD", "url": _SC, "availability": "https://schema.org/InStock"}},
-  faq_schema(_sc_faq, _SC)],
-  solo_dock('#tt-sc-form', 'Register your team', '$160 per team of two', 'dock-scramble', ' data-tt-focus="#tt-sc-form"'),
-  'Golf Scramble in Newmarket: 2-Man Scramble | The Bogey Club',
-  contact='#tt-sc-form',
-  form=(SCRAMBLE_FORM_ID, 'tt-sc-form', '<div class="wpforms-container wpforms-container-full"><form class="wpforms-form" onsubmit="return false"><div class="wpforms-field-container">'
-    + _mock('Your name <span class="wpforms-required-label">*</span>', '<input type="text">', 'wpforms-one-half wpforms-first')
-    + _mock('Your phone <span class="wpforms-required-label">*</span>', '<input type="tel">', 'wpforms-one-half')
-    + _mock('Your email <span class="wpforms-required-label">*</span>', '<input type="email">')
-    + _mock('Partner\'s name <span class="wpforms-required-label">*</span>', '<input type="text">', 'wpforms-one-half wpforms-first')
-    + _mock('Partner\'s email <span class="wpforms-required-label">*</span>', '<input type="email">', 'wpforms-one-half')
-    + _mock('When would you like to play? <span class="wpforms-required-label">*</span>', '<input type="text" placeholder="e.g. Sat Jan 2, around 2 pm">')
-    + _mock('Total', '<input type="text" value="$160.00" readonly>')
-    + _mock('Card', '<input type="text" placeholder="Card number   MM / YY   CVC">')
-    + '</div><div class="wpforms-submit-container"><button type="submit" class="wpforms-submit">Register and pay $160</button></div></form></div>',
-    _sc_pending))
 
 # About us (/about-us/): built and kept ready, but not linked from the menus while the club has no About page.
 # About us (/about-us/) -------------------------------------------------------

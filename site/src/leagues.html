@@ -4,7 +4,8 @@
      the current page and the homepage: Men's Night every Tuesday (Golf Genius),
      The Bogey Cup (4 rounds / 4 weeks, Stableford, weekly skins and closest to
      the pin, new tournaments monthly), The Bogey Club Classic (outdoor, one
-     round), two-man scramble (winner takes all), TaylorMade custom fitting.
+     round), TaylorMade custom fitting. Winter events (Bogey Cups, scrambles, match
+     play, Member Member) come from the club's winter schedule flyer; prices from the owner.
      ===================================================================== -->
 <div class="tt" id="tt-leagues">
 
@@ -14,10 +15,11 @@
   <div class="lg-hero-in">
     <p class="data">Golf leagues &amp; tournaments · Newmarket, ON</p>
     <h1 id="tt-lg-h1" class="lg-hero-h"><span>Leagues</span> <span>&amp; Events</span></h1>
-    <p class="lede">Weekly league nights, monthly tournaments and an annual outdoor classic, played on our Golfzon simulators with the bar a few steps away.</p>
+    <p class="lede">Weekly league nights, Bogey Cups, scrambles, match play and a season finale, played on our Golfzon simulators with the bar a few steps away.</p>
+    <div class="acts"><a class="btn btn-red" href="#register" data-tt-cta="leagues-hero-register">Register for an event</a></div>
   </div>
   <div class="lg-ticker" aria-hidden="true">
-    <ul><li>Men's Night · Tuesdays 7 PM</li><li>The Bogey Cup · Monthly</li><li>Weekly prizes</li><li>Player of the Year</li><li>Bogey Club Classic · Annual</li><li>32 roster spots</li><li>Two-man scramble</li></ul><ul><li>Men's Night · Tuesdays 7 PM</li><li>The Bogey Cup · Monthly</li><li>Weekly prizes</li><li>Player of the Year</li><li>Bogey Club Classic · Annual</li><li>32 roster spots</li><li>Two-man scramble</li></ul>
+    <ul><li>Men's Night · Tuesdays 7 PM</li><li>Bogey Cups</li><li>Weekly prizes</li><li>Player of the Year</li><li>Bogey Club Classic · Annual</li><li>32 roster spots</li><li>Scrambles</li><li>Match play</li><li>Member Member · May 1</li></ul><ul><li>Men's Night · Tuesdays 7 PM</li><li>Bogey Cups</li><li>Weekly prizes</li><li>Player of the Year</li><li>Bogey Club Classic · Annual</li><li>32 roster spots</li><li>Scrambles</li><li>Match play</li><li>Member Member · May 1</li></ul>
   </div>
 </header>
 
@@ -76,26 +78,146 @@
   </div>
 </section>
 
-<!-- 2. WHAT'S ON: the three regulars -->
-<section class="lg-on" id="whats-on" aria-label="Tournaments">
+<!-- 2. WINTER EVENTS: one row per event; click a row to open its details and registration form.
+     Each form slot (EV:key) gets that event's WPForms shortcode from EVENT_FORMS in build.sh,
+     or a "call or email to sign up" note until the form exists. -->
+<section class="ev-sec" id="register" aria-labelledby="tt-ev-h">
+  <div class="lg-head">
+    <p class="data">Winter season · Nov 2026 to May 2027</p>
+    <h2 id="tt-ev-h" class="h-l">Register for an event.</h2>
+    <p class="lede">Tap an event to see the dates and format, then sign up and pay right here.</p>
+  </div>
+
+  <div class="ev-list">
+
+    <details class="ev" id="scrambles" name="tt-ev">
+      <summary>
+        <span class="ev-t"><span class="data">Teams · play on your own time</span><span class="ev-name">Scrambles</span></span>
+        <span class="ev-when">2-Man: Dec 28 – Jan 8</span>
+        <span class="ev-tag open">Registration open</span>
+        <span class="ev-x" aria-hidden="true"></span>
+      </summary>
+      <div class="ev-body">
+        <div class="ev-info">
+          <p>Grab a partner and play your round any time in the window. Both players hit every shot, you pick the best one, and you both play the next shot from there. Tell us when you want to play and we'll book your bay.</p>
+          <ul class="lg-facts"><li>$160 per team ($80 each)</li><li>1.5 hours of bay time included</li><li>$50 per team into the cash pot</li></ul>
+          <dl class="ev-rows">
+            <div class="on"><dt>2-Man Scramble</dt><dd>Dec 28 – Jan 8 <em>Open now</em></dd></div>
+            <div><dt>4-Man Scramble</dt><dd>Feb 5 – Feb 14 <em>Opens soon</em></dd></div>
+            <div><dt>2-Man Scramble</dt><dd>Mar 19 – Mar 28 <em>Opens soon</em></dd></div>
+          </dl>
+        </div>
+        <div class="ev-form ls-form" id="tt-ev-scramble-form">
+          <p class="ev-form-h">2-Man Scramble · Dec 28 – Jan 8</p>
+          <div class="cform-slot"><!--EV:scramble--></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="ev" id="bogey-cups" name="tt-ev">
+      <summary>
+        <span class="ev-t"><span class="data">Individual · 4 weeks, 4 rounds</span><span class="ev-name">Bogey Cups</span></span>
+        <span class="ev-when">Next: Cup #2, Jan 4 – Jan 31</span>
+        <span class="ev-tag">Opens soon</span>
+        <span class="ev-x" aria-hidden="true"></span>
+      </summary>
+      <div class="ev-body">
+        <div class="ev-info">
+          <p>Four rounds over four weeks, with a full week to post each round whenever it suits you. Stableford scoring keeps every hole in play, with weekly skins and closest-to-the-pin prizes.</p>
+          <dl class="ev-rows">
+            <div><dt>Cup #1</dt><dd>Nov 23 – Dec 18 <em>In play</em></dd></div>
+            <div class="on"><dt>Cup #2</dt><dd>Jan 4 – Jan 31</dd></div>
+            <div><dt>Cup #3</dt><dd>Feb 15 – Mar 14</dd></div>
+            <div><dt>Cup #4</dt><dd>Mar 29 – Apr 25</dd></div>
+          </dl>
+        </div>
+        <div class="ev-form ls-form" id="tt-ev-cups-form">
+          <p class="ev-form-h">Bogey Cups</p>
+          <div class="cform-slot"><!--EV:cups--></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="ev" id="match-play-singles" name="tt-ev">
+      <summary>
+        <span class="ev-t"><span class="data">Individual · 16 players</span><span class="ev-name">Match Play: Singles</span></span>
+        <span class="ev-when">Sign up by Sun Jan 10</span>
+        <span class="ev-tag">Opens soon</span>
+        <span class="ev-x" aria-hidden="true"></span>
+      </summary>
+      <div class="ev-body">
+        <div class="ev-info">
+          <p>Net match play, head to head, with two weeks to play each round. A qualifier seeds the bracket of 16.</p>
+          <dl class="ev-rows">
+            <div><dt>Sign-up by</dt><dd>Sun Jan 10</dd></div>
+            <div><dt>Qualifier</dt><dd>Jan 11 – Jan 17</dd></div>
+            <div><dt>Round of 16</dt><dd>Jan 18 – Jan 31</dd></div>
+            <div><dt>Quarters</dt><dd>Feb 1 – Feb 14</dd></div>
+            <div><dt>Semis</dt><dd>Feb 15 – Feb 28</dd></div>
+            <div class="on"><dt>Finals</dt><dd>Mar 1 – Mar 14</dd></div>
+          </dl>
+        </div>
+        <div class="ev-form ls-form" id="tt-ev-mps-form">
+          <p class="ev-form-h">Match Play: Singles · 16 spots</p>
+          <div class="cform-slot"><!--EV:mp-singles--></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="ev" id="match-play-best-ball" name="tt-ev">
+      <summary>
+        <span class="ev-t"><span class="data">Teams of 2 · 16 teams</span><span class="ev-name">Match Play: 2-Man Best Ball</span></span>
+        <span class="ev-when">Sign up by Sun Jan 10</span>
+        <span class="ev-tag">Opens soon</span>
+        <span class="ev-x" aria-hidden="true"></span>
+      </summary>
+      <div class="ev-body">
+        <div class="ev-info">
+          <p>Net match play with your partner: both of you play every hole and your team takes the better score. Two weeks to play each round, and a qualifier seeds the bracket of 16 teams.</p>
+          <dl class="ev-rows">
+            <div><dt>Sign-up by</dt><dd>Sun Jan 10</dd></div>
+            <div><dt>Qualifier</dt><dd>Jan 11 – Jan 17</dd></div>
+            <div><dt>Round of 16</dt><dd>Jan 18 – Jan 31</dd></div>
+            <div><dt>Quarters</dt><dd>Feb 1 – Feb 14</dd></div>
+            <div><dt>Semis</dt><dd>Feb 15 – Feb 28</dd></div>
+            <div class="on"><dt>Finals</dt><dd>Mar 1 – Mar 14</dd></div>
+          </dl>
+        </div>
+        <div class="ev-form ls-form" id="tt-ev-mpb-form">
+          <p class="ev-form-h">Match Play: 2-Man Best Ball · 16 teams</p>
+          <div class="cform-slot"><!--EV:mp-bestball--></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="ev" id="member-member" name="tt-ev">
+      <summary>
+        <span class="ev-t"><span class="data">Season finale · teams of 2</span><span class="ev-name">Member Member Winter Finale</span></span>
+        <span class="ev-when">Saturday May 1</span>
+        <span class="ev-tag">Opens soon</span>
+        <span class="ev-x" aria-hidden="true"></span>
+      </summary>
+      <div class="ev-body">
+        <div class="ev-info">
+          <p>The Bogey Club Winter Finale. It's open to everyone: if you golf here, you're a member.</p>
+          <ul class="lg-facts"><li>8 teams of 2</li><li>2 flights</li><li>36 holes guaranteed</li></ul>
+        </div>
+        <div class="ev-form ls-form" id="tt-ev-mm-form">
+          <p class="ev-form-h">Member Member · 8 teams</p>
+          <div class="cform-slot"><!--EV:member--></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+  <p class="ev-note">Men's Night registers on <a href="https://www.golfgenius.com/register?league_id=13156352750042251586" target="_blank" rel="noopener" data-tt-cta="leagues-ev-mens-night">Golf Genius</a>. All dates, formats and events are subject to change.</p>
+</section>
+
+<!-- 3. ONCE A YEAR: the Classic -->
+<section class="lg-on" id="whats-on" aria-label="The Bogey Club Classic">
+
 
   <article class="lg-row">
-    <figure class="lg-photo"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/edit-size-2-opt.webp" loading="lazy" decoding="async" alt="Bogey Cup winner with the trophy in a simulator bay at The Bogey Club"><figcaption class="data">Monthly</figcaption></figure>
-    <div class="lg-copy">
-      <p class="data">New tournament every month</p>
-      <h3 class="h-l">The Bogey Cup</h3>
-      <p>Four rounds over four weeks, with a full week to post each round whenever it suits you. Stableford scoring keeps every hole in play, and there are prizes every week.</p>
-      <ol class="lg-steps">
-        <li><b>4</b><span>rounds over four weeks</span></li>
-        <li><b>7</b><span>days to post each round</span></li>
-        <li><b>Stableford</b><span>scoring</span></li>
-        <li><b>Weekly</b><span>skins and closest to the pin</span></li>
-      </ol>
-      <div class="acts"><a class="btn btn-red" href="#tt-lg-form" data-tt-focus="#tt-lg-form" data-tt-topic="Leagues" data-tt-cta="leagues-bogey-cup">Join the next Bogey Cup</a></div>
-    </div>
-  </article>
-
-  <article class="lg-row flip">
     <figure class="lg-photo"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/4D9A2760-opt.webp" loading="lazy" decoding="async" alt="Four friends in golf gear at The Bogey Club Classic, with the clubhouse behind them"><figcaption class="data">Annual</figcaption></figure>
     <div class="lg-copy">
       <p class="data">Once a year, outdoors</p>
@@ -107,18 +229,18 @@
   </article>
 </section>
 
-<!-- 3. MORE EVENTS -->
+<!-- 3b. MORE AT THE CLUB -->
 <section class="lg-more" aria-labelledby="tt-lg-more-h">
   <div class="lg-head">
     <p class="data">More at the club</p>
-    <h2 id="tt-lg-more-h" class="h-l">One-off events.</h2>
+    <h2 id="tt-lg-more-h" class="h-l">More at the club.</h2>
   </div>
   <ul class="lg-cards">
     <li>
-      <p class="data">Tournament</p>
-      <h3 class="h-m">2-Man Scramble</h3>
-      <p>Grab a partner and play your round any time from December 28 to January 8. $160 per team, with 1.5 hours of bay time and $50 into the cash pot.</p>
-      <a class="lg-link" href="https://thebogeyclub.com/scrambles/" data-tt-cta="leagues-scramble">Register your team</a>
+      <p class="data">Your group</p>
+      <h3 class="h-m">Your own tournament</h3>
+      <p>Running a company, charity or buddies' tournament? We'll set up the bays, the format and the bar.</p>
+      <a class="lg-link" href="https://thebogeyclub.com/private-events/" data-tt-cta="leagues-own-tournament">Plan it with us</a>
     </li>
     <li>
       <p class="data">Equipment</p>

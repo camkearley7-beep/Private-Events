@@ -477,3 +477,31 @@
     } catch (err) { fail(err); }
   });
 })();
+
+/* Leagues "Register for an event": the event rows are <details class="ev">.
+   Open one from a link (#scrambles etc.), keep only one open, and keep the opened row in view. */
+(function () {
+  try {
+    var evs = [].slice.call(document.querySelectorAll(".tt details.ev"));
+    if (!evs.length) return;
+    var show = function (d) {
+      var top = d.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.6) d.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    evs.forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (!d.open) return;
+        evs.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+        setTimeout(function () { show(d); }, 30);
+        try { if (typeof window.gtag === "function") window.gtag("event", "league_event_open", { event_id: d.id }); } catch (e) {}
+      });
+    });
+    var fromHash = function () {
+      var d = location.hash && document.getElementById(location.hash.slice(1));
+      if (d && d.classList.contains("ev")) { if (d.open) show(d); else d.open = true; }
+    };
+    window.addEventListener("hashchange", fromHash);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fromHash); else fromHash();
+  } catch (e) {}
+})();
+

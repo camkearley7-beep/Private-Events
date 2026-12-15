@@ -13,19 +13,24 @@ The rules we settled on:
   team gets the confirmation email.
 - **Capped events close themselves** when full or on the deadline, and point
   to a free waitlist form.
+- **Everything lives on the Leagues & Events page.** Each event is a row in the
+  "Register for an event" list; tapping it drops down the dates, format and
+  that event's form. No separate event pages. Links straight to an event open
+  its row: `/leagues-and-events/#scrambles`, `#bogey-cups`,
+  `#match-play-singles`, `#match-play-best-ball`, `#member-member`.
 
 ## 1. The events
 
-| Event | Page | Who registers | Spots | Closes | Price | Status |
+| Event | Row on Leagues page | Who registers | Spots | Closes | Price | Status |
 |---|---|---|---|---|---|---|
-| Men's Night Season 2 (Feb 9 – Apr 27) | Golf Genius (unchanged) | Player | See note | Feb 8 | Set in Golf Genius | Already online |
-| **2-Man Scramble** (Dec 28 – Jan 8) | `/scrambles/` | Captain + partner | No limit | Jan 6, 11:59 pm | **$160 per team** ($110 bay time + $50 cash pot) | **Ready to set up** |
-| 4-Man Scramble (Feb 5 – 14) | `/scrambles/` | Captain + 3 | No limit | Feb 3 | Needed | Later |
-| 2-Man Scramble (Mar 19 – 28) | `/scrambles/` | Captain + partner | No limit | Mar 17 | $160 per team? | Later |
-| Bogey Cups #2–#4 | `/bogey-cup/` | Player, picks one or more cups | No limit | Day before each cup | Needed | Later |
-| Match Play Singles | `/match-play/` | Player + handicap | **16**, then waitlist | **Sun Jan 10** | Needed | Later |
-| Match Play 2-Man Best Ball | `/match-play/` | Captain + partner + handicaps | **16 teams**, then waitlist | **Sun Jan 10** | Needed | Later |
-| Member Member Winter Finale (Sat May 1) | `/member-member/` | Captain + partner (open to everyone) | **8 teams**, then waitlist | A date before May 1 | Needed | Later |
+| Men's Night Season 2 (Feb 9 – Apr 27) | None (Golf Genius link) | Player | See note | Feb 8 | Set in Golf Genius | Already online |
+| **2-Man Scramble** (Dec 28 – Jan 8) | `#scrambles` | Captain + partner | No limit | Jan 6, 11:59 pm | **$160 per team** ($110 bay time + $50 cash pot) | **Ready to set up** |
+| 4-Man Scramble (Feb 5 – 14) | `#scrambles` | Captain + 3 | No limit | Feb 3 | Needed | Later |
+| 2-Man Scramble (Mar 19 – 28) | `#scrambles` | Captain + partner | No limit | Mar 17 | $160 per team? | Later |
+| Bogey Cups #2–#4 | `#bogey-cups` | Player, picks one or more cups | No limit | Day before each cup | Needed | Later |
+| Match Play Singles | `#match-play-singles` | Player + handicap | **16**, then waitlist | **Sun Jan 10** | Needed | Later |
+| Match Play 2-Man Best Ball | `#match-play-best-ball` | Captain + partner + handicaps | **16 teams**, then waitlist | **Sun Jan 10** | Needed | Later |
+| Member Member Winter Finale (Sat May 1) | `#member-member` | Captain + partner (open to everyone) | **8 teams**, then waitlist | A date before May 1 | Needed | Later |
 
 **Men's Night** already registers on Golf Genius, so it stays there. Note: the
 Leagues page says 32 roster spots, and you said 16 players at 7 pm (more with
@@ -114,22 +119,18 @@ The Bogey Club
 - `You're in! We've emailed you and {Partner's name} a confirmation, and we'll be in touch shortly to confirm your tee time.`
 
 **Save**, then note the form's number: it's in **WPForms → All Forms** in the
-Shortcode column, e.g. `[wpforms id="1234"]`. Send it to Claude, who sets
-`SCRAMBLE_FORM_ID` in `site/build.sh` and rebuilds the page file. Until then
-the page shows "Online registration opens shortly. Call or email to sign up."
+Shortcode column, e.g. `[wpforms id="1234"]`. Send it to Claude, who puts it
+in `EVENT_FORMS` in `site/build.sh` and rebuilds the Leagues page file. Until
+then the Scrambles row shows "Online registration opens soon. Call or email
+to sign up."
 
-## 4. Create the /scrambles/ page
+## 4. Put it on the Leagues page
 
-1. **Pages → Add New**, title `Scrambles`, URL slug `scrambles`, **Publish**.
-2. **Edit with Elementor**, gear icon → **Page Layout: Elementor Canvas**.
-3. Drag in an **HTML** widget (container Full Width, padding 0) and paste
-   `site/dist/ELEMENTOR-PASTE-SCRAMBLES.txt`. **Update**.
-4. AIOSEO, in the normal WordPress editor:
-   - Title: `Golf Scramble in Newmarket: 2-Man Scramble | The Bogey Club`
-   - Description: `Register online for the 2-Man Scramble at The Bogey Club in Newmarket, Dec 28 to Jan 8. $160 per team includes 1.5 hours of bay time and $50 to the cash pot.`
-5. Re-paste the Leagues page (`ELEMENTOR-PASTE-LEAGUES.txt`): its scramble
-   card now says "Register your team" and links to `/scrambles/`.
-6. Flush the GoDaddy cache.
+1. Re-paste `site/dist/ELEMENTOR-PASTE-LEAGUES.txt` into the Leagues & Events
+   page's HTML widget (replace everything in it). **Update**.
+2. Each time a new event's form is ready, send Claude its number; you get a
+   new Leagues file to paste, with that event's row showing its form.
+3. Flush the GoDaddy cache.
 
 ## 5. Test before announcing it
 
@@ -161,7 +162,8 @@ Built the same way as the scramble, plus:
 - **Form Locker → Entry limit:** total entries `16` (Match Play) or `8`
   (Member Member). The limit message says it's full and links to the waitlist.
 - **Form Locker → Schedule:** closes on the sign-up deadline (Match Play:
-  Sunday January 10, 11:59 pm).
+  Sunday January 10, 11:59 pm). When a form closes, the row shows the
+  closed message in place of the form.
 - **Handicap fields (net match play):** a Number field `Handicap index`, plus
   a checkbox `I don't have a handicap index, please contact me`.
 - **Waitlist form** (one for all events, no payment): name, email, phone,
