@@ -246,7 +246,7 @@ _ls_fallback = ('<p class="ls-form-wait">Send Andrew your request by email or ph
     '<a class="btn btn-red" href="{{LESSON_MAILTO}}" data-tt-mail>Email Andrew</a>'
     '<a class="btn btn-line dark" href="tel:+19052354653">(905) 235-4653</a></div>')
 _ls_form_live = ('[' + f'wpforms id="{LESSON_FORM_ID}" title="false" description="false"' + ']') if LESSON_FORM_ID else _ls_fallback
-_mid = iter(range(1, 20))
+_mid = iter(range(1, 200))
 def _mock(lab, inp, half=''):
     i = next(_mid); inp = inp.replace('<input ', f'<input id="ls-mock-{i}" ', 1).replace('<select>', f'<select id="ls-mock-{i}">').replace('<textarea>', f'<textarea id="ls-mock-{i}">')
     return f'<div class="wpforms-field {half}"><label class="wpforms-field-label" for="ls-mock-{i}">{lab}</label>{inp}</div>'
@@ -376,7 +376,8 @@ def build_page(key, label, body, graph, foot, title, form=None, contact=None):
     if form:
         assert body.count('<!--PG:FORM-->') == 1
         body_prev = body.replace('<!--PG:FORM-->', form[2])
-        body = body.replace('<!--PG:FORM-->', '[' + f'wpforms id="{form[0]}" title="false" description="false"' + ']')
+        # form[0] None = the WPForms form isn't created yet: the live page shows form[3] (a "call or email us" note)
+        body = body.replace('<!--PG:FORM-->', ('[' + f'wpforms id="{form[0]}" title="false" description="false"' + ']') if form[0] else form[3])
     tag = biz_tag + (('<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False) + '\n</script>\n') if graph else '')
     _f = lambda f: f(foot).replace('<!--BCH:NEWSLETTER-->', '<!-- Existing newsletter signup form goes here -->')
     one = (f"<!-- THE BOGEY CLUB: {label} page. Paste this whole file into ONE Elementor HTML widget.\n"
@@ -386,8 +387,8 @@ def build_page(key, label, body, graph, foot, title, form=None, contact=None):
     one = one.replace(IMG_LIVE + '/bogey-club-logo.png', _logo)
     one = _fontify(one)
     assert '<!--LS:' not in one and '<!--PG:' not in one
-    assert one.count('[wpforms') == (1 if form else 0)
-    if form:
+    assert one.count('[wpforms') == (1 if form and form[0] else 0)
+    if form and form[0]:
         _i = one.index('[wpforms')
         assert one.rfind(f'id="{form[1]}"', 0, _i) > one.rfind('</section>', 0, _i) and _i < one.index('<script>\n')
     (dist / f'ELEMENTOR-PASTE-{key}.html').write_text(one)
@@ -474,6 +475,38 @@ build_page('PRIVATE-EVENTS', 'PRIVATE EVENTS', events, [faq_schema(_pe_faq, _PE)
     + _mock('Event date', '<input type="text">', 'wpforms-one-half')
     + _mock('Tell us about your event', '<textarea></textarea>')
     + '</div><div class="wpforms-submit-container"><button type="submit" class="wpforms-submit">Send inquiry</button></div></form></div>'))
+
+# Scrambles (/scrambles/): online registration (WPForms + Stripe). Set SCRAMBLE_FORM_ID once the form exists.
+SCRAMBLE_FORM_ID = None
+_SC = 'https://thebogeyclub.com/scrambles/'
+_sc_faq = json.loads(src('scrambles-faq.json'))
+scr = src('scrambles.html')
+assert scr.count('<!--LS:FAQ-->') == 1
+scr = scr.replace('<!--LS:FAQ-->', faq_section(_sc_faq, 'Golf scrambles in Newmarket', _lg_link))
+_sc_pending = ('<div class="sc-pending"><p><b>Online registration opens shortly.</b>To sign up your team now, call '
+               '<a href="tel:+19052354653">(905) 235-4653</a> or email <a href="mailto:golf@thebogeyclub.com?subject=2-Man%20Scramble">golf@thebogeyclub.com</a>.</p></div>')
+build_page('SCRAMBLES', 'SCRAMBLES', scr, [
+  {"@type": "SportsEvent", "@id": _SC + "#2-man-dec", "name": "2-Man Scramble at The Bogey Club",
+   "description": "A two-person scramble on Golfzon simulators. Play your 1.5-hour round any time from December 28 to January 8; $50 of each team's entry goes into the cash pot.",
+   "sport": "Golf", "startDate": "2026-12-28", "endDate": "2027-01-08", "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": BIZ_REF, "organizer": BIZ_REF,
+   "image": "https://thebogeyclub.com/wp-content/uploads/2026/11/Sim-People-opt.webp",
+   "offers": {"@type": "Offer", "name": "Team of two", "price": "160", "priceCurrency": "CAD", "url": _SC, "availability": "https://schema.org/InStock"}},
+  faq_schema(_sc_faq, _SC)],
+  solo_dock('#tt-sc-form', 'Register your team', '$160 per team of two', 'dock-scramble', ' data-tt-focus="#tt-sc-form"'),
+  'Golf Scramble in Newmarket: 2-Man Scramble | The Bogey Club',
+  contact='#tt-sc-form',
+  form=(SCRAMBLE_FORM_ID, 'tt-sc-form', '<div class="wpforms-container wpforms-container-full"><form class="wpforms-form" onsubmit="return false"><div class="wpforms-field-container">'
+    + _mock('Your name <span class="wpforms-required-label">*</span>', '<input type="text">', 'wpforms-one-half wpforms-first')
+    + _mock('Your phone <span class="wpforms-required-label">*</span>', '<input type="tel">', 'wpforms-one-half')
+    + _mock('Your email <span class="wpforms-required-label">*</span>', '<input type="email">')
+    + _mock('Partner\'s name <span class="wpforms-required-label">*</span>', '<input type="text">', 'wpforms-one-half wpforms-first')
+    + _mock('Partner\'s email <span class="wpforms-required-label">*</span>', '<input type="email">', 'wpforms-one-half')
+    + _mock('When would you like to play? <span class="wpforms-required-label">*</span>', '<input type="text" placeholder="e.g. Sat Jan 2, around 2 pm">')
+    + _mock('Total', '<input type="text" value="$160.00" readonly>')
+    + _mock('Card', '<input type="text" placeholder="Card number   MM / YY   CVC">')
+    + '</div><div class="wpforms-submit-container"><button type="submit" class="wpforms-submit">Register and pay $160</button></div></form></div>',
+    _sc_pending))
 
 # About us (/about-us/): built and kept ready, but not linked from the menus while the club has no About page.
 # About us (/about-us/) -------------------------------------------------------

@@ -1,0 +1,188 @@
+# Online event registration (WPForms + Stripe)
+
+How The Bogey Club takes online sign-ups and payments for leagues and events.
+Everything runs on what the site already has: **WPForms Pro** (payments,
+emails, entries), the **Form Locker** add-on (spot limits, open and close
+dates, passwords) and **Stripe** for card payments. No new plugins.
+
+The rules we settled on:
+
+- **Full payment when people register.** No deposits, no pay-on-arrival.
+- **One form per capped event**, because Form Locker limits a whole form.
+- **One person registers a team** and enters the teammates; everyone on the
+  team gets the confirmation email.
+- **Capped events close themselves** when full or on the deadline, and point
+  to a free waitlist form.
+
+## 1. The events
+
+| Event | Page | Who registers | Spots | Closes | Price | Status |
+|---|---|---|---|---|---|---|
+| Men's Night Season 2 (Feb 9 – Apr 27) | Golf Genius (unchanged) | Player | See note | Feb 8 | Set in Golf Genius | Already online |
+| **2-Man Scramble** (Dec 28 – Jan 8) | `/scrambles/` | Captain + partner | No limit | Jan 6, 11:59 pm | **$160 per team** ($110 bay time + $50 cash pot) | **Ready to set up** |
+| 4-Man Scramble (Feb 5 – 14) | `/scrambles/` | Captain + 3 | No limit | Feb 3 | Needed | Later |
+| 2-Man Scramble (Mar 19 – 28) | `/scrambles/` | Captain + partner | No limit | Mar 17 | $160 per team? | Later |
+| Bogey Cups #2–#4 | `/bogey-cup/` | Player, picks one or more cups | No limit | Day before each cup | Needed | Later |
+| Match Play Singles | `/match-play/` | Player + handicap | **16**, then waitlist | **Sun Jan 10** | Needed | Later |
+| Match Play 2-Man Best Ball | `/match-play/` | Captain + partner + handicaps | **16 teams**, then waitlist | **Sun Jan 10** | Needed | Later |
+| Member Member Winter Finale (Sat May 1) | `/member-member/` | Captain + partner (open to everyone) | **8 teams**, then waitlist | A date before May 1 | Needed | Later |
+
+**Men's Night** already registers on Golf Genius, so it stays there. Note: the
+Leagues page says 32 roster spots, and you said 16 players at 7 pm (more with
+earlier tee times). Confirm which number is right before Season 2 opens.
+
+## 2. Connect Stripe (once)
+
+1. **WPForms → Settings → Payments.**
+2. **Currency:** Canadian Dollar.
+3. **Stripe:** click **Connect with Stripe** and sign in to the Stripe account
+   the club already uses. If it already shows "Connected", skip this.
+4. Turn on **Test Mode** while you set up the first form. Test card:
+   `4242 4242 4242 4242`, any future expiry date, any CVC.
+5. Turn Test Mode **off** before the page goes live.
+
+## 3. Build the Scramble form
+
+**WPForms → Add New**, name it `Scramble registration`, choose **Blank Form**.
+
+### Fields, in this order
+
+| # | Field type | Label | Settings |
+|---|---|---|---|
+| 1 | Name | Your name | Format: Simple. Required |
+| 2 | Phone | Your phone | Required |
+| 3 | Email | Your email | Required |
+| 4 | Single Line Text | Partner's name | Required |
+| 5 | Email | Partner's email | Required |
+| 6 | Single Line Text | When would you like to play? | Required. Placeholder: `e.g. Sat Jan 2, around 2 pm`. Description: `Any day from Dec 28 to Jan 8. We'll email you to confirm your tee time.` |
+| 7 | Single Item (Payment Fields) | 2-Man Scramble entry (team of two) | Item Price: `160.00`. Item type: Pre-defined |
+| 8 | Total (Payment Fields) | Total | |
+| 9 | Stripe Credit Card (Payment Fields) | Card | Required |
+
+Optional: in each field's **Advanced** tab, put `wpforms-one-half wpforms-first`
+on Your name and Partner's name, and `wpforms-one-half` on Your phone and
+Partner's email, to put them side by side like the page preview.
+
+### Settings → General
+- **Submit Button Text:** `Register and pay $160`
+- **Submit Button Processing Text:** `Processing payment…`
+
+### Payments → Stripe
+- **Enable one-time payments:** on
+- **Payment Description:** `2-Man Scramble, Dec 28 – Jan 8`
+- **Stripe Payment Receipt:** Your email
+- **Customer Email:** Your email. **Customer Name:** Your name
+
+### Settings → Form Locker
+- **Form scheduling:** end date `January 6, 2027, 11:59 pm`.
+  Closed message: `Registration for the 2-Man Scramble is closed. Call (905) 235-4653 and we'll see if we can still fit you in.`
+- **Entry limit:** none (no cap on scramble teams).
+
+### Settings → Notifications
+
+**Notification 1: to staff**
+- Send To: `golf@thebogeyclub.com`
+- Subject: `New scramble team: {Your name} + {Partner's name}` (use **Show Smart Tags** to insert the fields)
+- Reply-To: Your email
+- Message: `{all_fields}`
+
+**Notification 2: to the team** (click **Add New Notification**)
+- Send To: Your email, Partner's email (both smart tags, comma between)
+- From Name: `The Bogey Club`. Reply-To: `golf@thebogeyclub.com`
+- Subject: `You're registered: 2-Man Scramble at The Bogey Club`
+- Message:
+
+```
+Hi {Your name} and {Partner's name},
+
+You're registered for the 2-Man Scramble at The Bogey Club.
+
+When: play any time from December 28 to January 8
+Your requested time: {When would you like to play?}
+Paid: $160.00 for your team (1.5 hours of bay time, plus $50 into the cash pot)
+
+What's next: we'll book your bay and email you to confirm your tee time.
+Need to change it? Reply to this email or call (905) 235-4653.
+
+See you on the tee,
+The Bogey Club
+17705 Leslie Street, Unit 5, Newmarket, ON
+```
+
+### Settings → Confirmations
+- Type: Message
+- `You're in! We've emailed you and {Partner's name} a confirmation, and we'll be in touch shortly to confirm your tee time.`
+
+**Save**, then note the form's number: it's in **WPForms → All Forms** in the
+Shortcode column, e.g. `[wpforms id="1234"]`. Send it to Claude, who sets
+`SCRAMBLE_FORM_ID` in `site/build.sh` and rebuilds the page file. Until then
+the page shows "Online registration opens shortly. Call or email to sign up."
+
+## 4. Create the /scrambles/ page
+
+1. **Pages → Add New**, title `Scrambles`, URL slug `scrambles`, **Publish**.
+2. **Edit with Elementor**, gear icon → **Page Layout: Elementor Canvas**.
+3. Drag in an **HTML** widget (container Full Width, padding 0) and paste
+   `site/dist/ELEMENTOR-PASTE-SCRAMBLES.txt`. **Update**.
+4. AIOSEO, in the normal WordPress editor:
+   - Title: `Golf Scramble in Newmarket: 2-Man Scramble | The Bogey Club`
+   - Description: `Register online for the 2-Man Scramble at The Bogey Club in Newmarket, Dec 28 to Jan 8. $160 per team includes 1.5 hours of bay time and $50 to the cash pot.`
+5. Re-paste the Leagues page (`ELEMENTOR-PASTE-LEAGUES.txt`): its scramble
+   card now says "Register your team" and links to `/scrambles/`.
+6. Flush the GoDaddy cache.
+
+## 5. Test before announcing it
+
+1. With Stripe in Test Mode, register a fake team using your own two email
+   addresses and the test card.
+2. Check: both emails arrive, the staff email arrives, the entry shows in
+   **WPForms → Entries**, and the payment shows in **WPForms → Payments**.
+3. Delete the test entry, turn Test Mode off, and do one real $160
+   registration if you want to be sure live payments work (refund it in Stripe).
+
+## 6. Staff routine
+
+For each scramble registration:
+
+1. The "New scramble team" email arrives.
+2. Book a 1.5-hour bay in GolfBooking for the requested time, marked as a
+   prepaid scramble round.
+3. **Reply all** to confirm the tee time (the reply goes to the captain).
+4. The full team list is **WPForms → Entries → Scramble registration**.
+   **Export (CSV)** gives you a spreadsheet for the leaderboard and payouts.
+
+Refunds are done in the Stripe dashboard (or from the payment in
+**WPForms → Payments**).
+
+## 7. Capped events (Match Play, Member Member): how they'll work
+
+Built the same way as the scramble, plus:
+
+- **Form Locker → Entry limit:** total entries `16` (Match Play) or `8`
+  (Member Member). The limit message says it's full and links to the waitlist.
+- **Form Locker → Schedule:** closes on the sign-up deadline (Match Play:
+  Sunday January 10, 11:59 pm).
+- **Handicap fields (net match play):** a Number field `Handicap index`, plus
+  a checkbox `I don't have a handicap index, please contact me`.
+- **Waitlist form** (one for all events, no payment): name, email, phone,
+  partner's name, and a dropdown for the event. Sends a staff notification
+  and a "You're on the waitlist" email.
+- **When someone drops out:** refund them in Stripe but **don't delete their
+  entry** (star it or add a note), so the public form stays closed. Then
+  email the next person on the waitlist the password to a copy of the form
+  (**Duplicate** the form, turn on **Form Locker → Password**). Give them 48
+  hours to pay before moving on to the next name.
+
+## 8. Still needed from the owner
+
+- [ ] **Refund policy.** Needed before taking payments; the footer's
+  `/cancellation-policy/` link is currently broken. A starting point to edit:
+  *Entries are refundable in full until the sign-up deadline (or 48 hours
+  before the event window opens). After that, entries aren't refundable, but
+  if we fill your spot from the waitlist we'll refund you in full. Scramble
+  tee times can be moved within the event window.*
+- [ ] Prices: Bogey Cups (and an all-cups price?), 4-Man Scramble, Match Play
+  Singles, Match Play Best Ball, Member Member.
+- [ ] Men's Night: 32 roster spots or 16?
+- [ ] How do Member Member flights get set (by handicap)?
+- [ ] Confirm staff book the scramble bay time (assumed above).
