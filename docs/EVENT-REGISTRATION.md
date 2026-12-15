@@ -106,11 +106,15 @@ Partner's email, to put them side by side like the page preview.
   Closed message: `Registration for the 2-Man Scramble is closed. Call (905) 235-4653 and we'll see if we can still fit you in.`
 - **Entry limit:** no cap on the number of teams.
 - **User Entry Limit (max 2 entries per player):** turn on, limit by **email
-  address**, **2** entries. This stops one person registering more than 2
+  address**, **2** entries, period **per ~365 days** (set Dec 15). This stops one person registering more than 2
   teams. It only checks the registering player's email, so a player listed as
   a partner on other teams isn't caught: staff check the entries list (export
   to CSV, sort by name) and refund any third entry. Don't limit by IP address:
   everyone registering on the club's Wi-Fi would share one.
+- **One form per scramble.** Because the limit runs for a year, **duplicate**
+  this form for the 4-Man (Feb 5–14) and the March 2-Man scramble so each
+  count starts fresh, then update the price, dates, HST, emails and Form
+  Locker dates on the copy and send Claude the new form number.
 
 **HST:** prices are shown as "+ HST" and 13% HST is charged on top, as its own
 "HST (13%)" line in the form (fixed amount, since the entry price is fixed).
