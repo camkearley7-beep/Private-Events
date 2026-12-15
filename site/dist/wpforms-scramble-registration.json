@@ -37,7 +37,7 @@
         "id": "4",
         "type": "text",
         "label": "Partner's name",
-        "description": "",
+        "description": "Each player can enter up to 2 teams, with a different partner each time.",
         "required": "1",
         "size": "large",
         "placeholder": "",

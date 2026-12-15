@@ -104,7 +104,13 @@ Partner's email, to put them side by side like the page preview.
 ### Settings → Form Locker
 - **Form scheduling:** end date `January 6, 2027, 11:59 pm`.
   Closed message: `Registration for the 2-Man Scramble is closed. Call (905) 235-4653 and we'll see if we can still fit you in.`
-- **Entry limit:** none (no cap on scramble teams).
+- **Entry limit:** no cap on the number of teams.
+- **User Entry Limit (max 2 entries per player):** turn on, limit by **email
+  address**, **2** entries. This stops one person registering more than 2
+  teams. It only checks the registering player's email, so a player listed as
+  a partner on other teams isn't caught: staff check the entries list (export
+  to CSV, sort by name) and refund any third entry. Don't limit by IP address:
+  everyone registering on the club's Wi-Fi would share one.
 
 **HST:** prices are shown as "+ HST" and 13% HST is charged on top, as its own
 "HST (13%)" line in the form (fixed amount, since the entry price is fixed).

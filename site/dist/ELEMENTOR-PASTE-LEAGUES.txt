@@ -1136,8 +1136,8 @@ body:has(.tt-one) { margin: 0; overflow-x: clip; }
       </summary>
       <div class="ev-body">
         <div class="ev-info">
-          <p>Grab a partner and play your round any time in the window. Both players hit every shot, you pick the best one, and you both play the next shot from there. Tell us when you want to play and we'll book your bay.</p>
-          <ul class="lg-facts"><li>$160 + HST per team ($80 + HST each)</li><li>Tournament entry</li><li>$50 per team into the cash pot</li></ul>
+          <p>Grab a partner and play your round any time in the window. Both players hit every shot, you pick the best one, and you both play the next shot from there. Tell us when you want to play and we'll book your bay. Want another go? Each player can enter up to twice, with a different partner each time.</p>
+          <ul class="lg-facts"><li>$160 + HST per team ($80 + HST each)</li><li>Tournament entry</li><li>$50 per team into the cash pot</li><li>Up to 2 entries per player</li></ul>
           <dl class="ev-rows">
             <div class="on"><dt>2-Man Scramble</dt><dd>Dec 28 – Jan 8 <em>Open now</em></dd></div>
             <div><dt>4-Man Scramble</dt><dd>Feb 5 – Feb 14 <em>Opens soon</em></dd></div>
@@ -1316,6 +1316,7 @@ body:has(.tt-one) { margin: 0; overflow-x: clip; }
       <details><summary>What golf leagues are there at The Bogey Club in Newmarket?</summary><p>Men's Night is a 24-week indoor golf league every Tuesday from November to April. Over the winter there are also four Bogey Cups, three scrambles, a match play bracket for singles and 2-man best ball teams, and the Member Member Winter Finale on May 1.</p></details>
       <details><summary>How does The Bogey Cup work?</summary><p>Each Bogey Cup is four rounds over four weeks, with a full week to post each round. It uses Stableford scoring, with weekly skins and closest-to-the-pin prizes. This winter's cups run Jan 4 to 31, Feb 15 to Mar 14 and Mar 29 to Apr 25.</p></details>
       <details><summary>How much is the scramble?</summary><p>$160 + HST per team of two, or $80 + HST each. That covers your tournament entry and puts $50 per team into the cash pot. Play your round any time in the scramble window.</p></details>
+      <details><summary>Can I play the scramble more than once?</summary><p>Yes. Each player can enter each scramble up to twice, with a different partner each time, to keep it fair. Register each team separately.</p></details>
       <details><summary>When is Men&#x27;s Night?</summary><p>Every Tuesday from November 3, 2026 to April 27, 2027, with a standing 7 PM tee time. Can't make 7 PM? Play any time that Tuesday to get your score in. Register <a href="https://www.golfgenius.com/register?league_id=13156352750042251586" target="_blank" rel="noopener">online through Golf Genius</a>.</p></details>
       <details><summary>How much does Men&#x27;s Night cost?</summary><p>$999 for one season or $1,799 for both seasons, and you can also pay weekly. There are only 32 official roster spots: the first 32 to register are on the roster, and after that you join the waitlist.</p></details>
       <details><summary>How do I join a golf league?</summary><p>Register for Men's Night <a href="https://www.golfgenius.com/register?league_id=13156352750042251586" target="_blank" rel="noopener">online through Golf Genius</a>. For the Bogey Cups, scrambles, match play and the Member Member, open the event in the Register for an event section on this page. You can also call <a href="tel:+19052354653">(905) 235-4653</a> or email <a href="mailto:golf@thebogeyclub.com" data-tt-mail>golf@thebogeyclub.com</a>.</p></details>
@@ -1731,6 +1732,14 @@ body:has(.tt-one) { margin: 0; overflow-x: clip; }
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "$160 + HST per team of two, or $80 + HST each. That covers your tournament entry and puts $50 per team into the cash pot. Play your round any time in the scramble window."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play the scramble more than once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Each player can enter each scramble up to twice, with a different partner each time, to keep it fair. Register each team separately."
           }
         },
         {
