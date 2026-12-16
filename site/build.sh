@@ -443,9 +443,11 @@ _ev_slots = [
   ('<!--EV:scramble-->', EVENT_FORMS['scramble'], _ev_mock([
       _mock('Your name' + _R, '<input type="text">', 'wpforms-one-half wpforms-first'),
       _mock('Your phone' + _R, '<input type="tel">', 'wpforms-one-half'),
-      _mock('Your email' + _R, '<input type="email">'),
+      _mock('Your email' + _R, '<input type="email">', 'wpforms-one-half wpforms-first'),
+      _mock('Your handicap index' + _R, '<input type="text" placeholder="e.g. 12.4, or None">', 'wpforms-one-half'),
       _mock("Partner's name" + _R, '<input type="text">', 'wpforms-one-half wpforms-first'),
-      _mock("Partner's email" + _R, '<input type="email">', 'wpforms-one-half'),
+      _mock("Partner's handicap index" + _R, '<input type="text" placeholder="e.g. 12.4, or None">', 'wpforms-one-half'),
+      _mock("Partner's email" + _R, '<input type="email">'),
       _mock('When would you like to play?' + _R, '<input type="text" placeholder="e.g. Sat Jan 2, around 2 pm">'),
       _mock('2-Man Scramble entry (team of two)', '<input type="text" value="$160.00" readonly>', 'wpforms-one-half wpforms-first'),
       _mock('HST (13%)', '<input type="text" value="$20.80" readonly>', 'wpforms-one-half'),

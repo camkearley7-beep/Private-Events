@@ -78,7 +78,9 @@ If the import fails or something is missing, build it by hand:
 | 1 | Name | Your name | Format: Simple. Required |
 | 2 | Phone | Your phone | Required |
 | 3 | Email | Your email | Required |
+| 3b | Single Line Text | Your handicap index | Required. Placeholder: `e.g. 12.4, or None` |
 | 4 | Single Line Text | Partner's name | Required |
+| 4b | Single Line Text | Partner's handicap index | Required. Placeholder: `e.g. 12.4, or None` |
 | 5 | Email | Partner's email | Required |
 | 6 | Single Line Text | When would you like to play? | Required. Placeholder: `e.g. Sat Jan 2, around 2 pm`. Description: `Any day from Dec 28 to Jan 8. We'll email you to confirm your tee time.` |
 | 7 | Single Item (Payment Fields) | 2-Man Scramble entry (team of two) | Item Price: `160.00`. Item type: Pre-defined |
@@ -87,8 +89,9 @@ If the import fails or something is missing, build it by hand:
 | 9 | Stripe Credit Card (Payment Fields) | Card | Required |
 
 Optional: in each field's **Advanced** tab, put `wpforms-one-half wpforms-first`
-on Your name and Partner's name, and `wpforms-one-half` on Your phone and
-Partner's email, to put them side by side like the page preview.
+on Your name, Your email and Partner's name, and `wpforms-one-half` on Your
+phone and both handicap fields, to put them side by side like the page preview.
+Partner's email stays full width.
 
 ### Settings → General
 - **Submit Button Text:** `Register`

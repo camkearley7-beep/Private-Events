@@ -31,7 +31,17 @@
         "required": "1",
         "size": "large",
         "placeholder": "",
-        "css": ""
+        "css": "wpforms-one-half wpforms-first"
+      },
+      "11": {
+        "id": "11",
+        "type": "text",
+        "label": "Your handicap index",
+        "description": "",
+        "required": "1",
+        "size": "large",
+        "placeholder": "e.g. 12.4, or None",
+        "css": "wpforms-one-half"
       },
       "4": {
         "id": "4",
@@ -43,6 +53,16 @@
         "placeholder": "",
         "css": "wpforms-one-half wpforms-first"
       },
+      "12": {
+        "id": "12",
+        "type": "text",
+        "label": "Partner's handicap index",
+        "description": "",
+        "required": "1",
+        "size": "large",
+        "placeholder": "e.g. 12.4, or None",
+        "css": "wpforms-one-half"
+      },
       "5": {
         "id": "5",
         "type": "email",
@@ -51,7 +71,7 @@
         "required": "1",
         "size": "large",
         "placeholder": "",
-        "css": "wpforms-one-half"
+        "css": ""
       },
       "6": {
         "id": "6",
@@ -99,7 +119,7 @@
         "css": ""
       }
     },
-    "field_id": 11,
+    "field_id": 13,
     "settings": {
       "form_title": "Scramble registration",
       "form_desc": "",
