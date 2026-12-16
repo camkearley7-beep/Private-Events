@@ -983,6 +983,39 @@ html.tt-drawer-on .tt .tt-drawer { transform: none; }
   .tt .ev, .tt .ev-form { scroll-margin-top: 72px; }
 }
 
+/* ---------- LEAGUES: "This winter at the club" tiles + Men's Night row ---------- */
+.tt .gl-sec { background: var(--mist); padding: 88px var(--g) 80px; }
+.tt .gl-sec .lg-head { margin-bottom: 32px; }
+.tt .gl-grid { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.tt .gl-tile { display: grid; gap: 6px; align-content: start; height: 100%; padding: 22px 20px; border-radius: 16px; background: var(--white); border: 1px solid var(--line); color: var(--ink); transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s, border-color .3s, color .3s; }
+.tt .gl-tile b { font-weight: 700; font-size: 21px; letter-spacing: -.02em; line-height: 1.15; }
+.tt .gl-when { font-size: 15px; color: var(--soft); transition: color .3s; }
+.tt .gl-tag { justify-self: start; margin-top: 8px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--mist); border: 1px solid var(--line); color: var(--green); transition: background .3s, color .3s, border-color .3s; }
+.tt .gl-tile.on { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.tt .gl-tile.on .gl-tag { background: var(--green); border-color: var(--green); color: var(--white); }
+.tt .gl-tile:hover, .tt .gl-tile:focus-visible { transform: translateY(-4px); background: var(--green); border-color: var(--green); color: var(--white); }
+.tt .gl-tile:hover .data, .tt .gl-tile:focus-visible .data { color: var(--sand); }
+.tt .gl-tile:hover .gl-when, .tt .gl-tile:focus-visible .gl-when { color: rgba(255,255,255,.85); }
+.tt .gl-tile:hover .gl-tag, .tt .gl-tile:focus-visible .gl-tag { background: var(--white); border-color: var(--white); color: var(--green); }
+.tt .ev-sec { padding-top: 88px; }
+.tt .ev-mn { background: var(--green); border-color: var(--green); color: var(--white); }
+.tt .ev-mn .ev-form-h { color: var(--white); }
+.tt .ev-mn .mn-prices { margin: 18px 0 20px; }
+.tt .ev-mn-note { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.88); margin-bottom: 20px; }
+.tt .ev-mn-note b { color: var(--white); }
+@media (max-width: 1100px) { .tt .gl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .tt .gl-sec { padding: 64px 18px 56px; }
+  .tt .gl-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tt .gl-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tt .gl-tile { padding: 18px 16px; }
+  .tt .gl-tile b { font-size: 18px; }
+  .tt .gl-when { font-size: 14px; }
+  .tt .ev-sec { padding-top: 64px; }
+  .tt .ev-mn .btn { width: 100%; }
+}
+
+
 /* Let the widget run edge to edge inside Elementor's container/section wrappers */
 .e-con:has(.tt-one), .elementor-section:has(.tt-one) .elementor-container, .elementor-column:has(.tt-one) > .elementor-widget-wrap {
   --padding-top: 0px; --padding-right: 0px; --padding-bottom: 0px; --padding-left: 0px; --gap: 0px; --content-width: 100%; --width: 100%;
@@ -2024,6 +2057,11 @@ body:has(.tt-one) { margin: 0; overflow-x: clip; }
         setTimeout(function () { show(d); }, 30);
         try { if (typeof window.gtag === "function") window.gtag("event", "league_event_open", { event_id: d.id }); } catch (e) {}
       });
+    });
+    // Links to a row on the same page (the "This winter" tiles) open it even when the URL hash is already that row
+    [].slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function (a) {
+      var t = document.getElementById(a.getAttribute("href").slice(1));
+      if (t && t.classList.contains("ev")) a.addEventListener("click", function () { t.open = true; });
     });
     var fromHash = function () {
       var d = location.hash && document.getElementById(location.hash.slice(1));

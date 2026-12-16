@@ -983,6 +983,39 @@ html.tt-drawer-on .tt .tt-drawer { transform: none; }
   .tt .ev, .tt .ev-form { scroll-margin-top: 72px; }
 }
 
+/* ---------- LEAGUES: "This winter at the club" tiles + Men's Night row ---------- */
+.tt .gl-sec { background: var(--mist); padding: 88px var(--g) 80px; }
+.tt .gl-sec .lg-head { margin-bottom: 32px; }
+.tt .gl-grid { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.tt .gl-tile { display: grid; gap: 6px; align-content: start; height: 100%; padding: 22px 20px; border-radius: 16px; background: var(--white); border: 1px solid var(--line); color: var(--ink); transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s, border-color .3s, color .3s; }
+.tt .gl-tile b { font-weight: 700; font-size: 21px; letter-spacing: -.02em; line-height: 1.15; }
+.tt .gl-when { font-size: 15px; color: var(--soft); transition: color .3s; }
+.tt .gl-tag { justify-self: start; margin-top: 8px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--mist); border: 1px solid var(--line); color: var(--green); transition: background .3s, color .3s, border-color .3s; }
+.tt .gl-tile.on { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.tt .gl-tile.on .gl-tag { background: var(--green); border-color: var(--green); color: var(--white); }
+.tt .gl-tile:hover, .tt .gl-tile:focus-visible { transform: translateY(-4px); background: var(--green); border-color: var(--green); color: var(--white); }
+.tt .gl-tile:hover .data, .tt .gl-tile:focus-visible .data { color: var(--sand); }
+.tt .gl-tile:hover .gl-when, .tt .gl-tile:focus-visible .gl-when { color: rgba(255,255,255,.85); }
+.tt .gl-tile:hover .gl-tag, .tt .gl-tile:focus-visible .gl-tag { background: var(--white); border-color: var(--white); color: var(--green); }
+.tt .ev-sec { padding-top: 88px; }
+.tt .ev-mn { background: var(--green); border-color: var(--green); color: var(--white); }
+.tt .ev-mn .ev-form-h { color: var(--white); }
+.tt .ev-mn .mn-prices { margin: 18px 0 20px; }
+.tt .ev-mn-note { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.88); margin-bottom: 20px; }
+.tt .ev-mn-note b { color: var(--white); }
+@media (max-width: 1100px) { .tt .gl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .tt .gl-sec { padding: 64px 18px 56px; }
+  .tt .gl-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tt .gl-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tt .gl-tile { padding: 18px 16px; }
+  .tt .gl-tile b { font-size: 18px; }
+  .tt .gl-when { font-size: 14px; }
+  .tt .ev-sec { padding-top: 64px; }
+  .tt .ev-mn .btn { width: 100%; }
+}
+
+
 /* Let the widget run edge to edge inside Elementor's container/section wrappers */
 .e-con:has(.tt-one), .elementor-section:has(.tt-one) .elementor-container, .elementor-column:has(.tt-one) > .elementor-widget-wrap {
   --padding-top: 0px; --padding-right: 0px; --padding-bottom: 0px; --padding-left: 0px; --gap: 0px; --content-width: 100%; --width: 100%;
@@ -1006,7 +1039,7 @@ body:has(.tt-one) { margin: 0; overflow-x: clip; }
       <a href="https://thebogeyclub.com/leagues-and-events/">Leagues</a>
       <a href="https://thebogeyclub.com/meet-our-pro/">Lessons</a>
       <a href="https://shop.thebogeyclub.com/">Shop</a>
-      <a href="#tt-lg-form" data-tt-focus="#tt-lg-form">Contact</a>
+      <a href="https://thebogeyclub.com/#visit">Contact</a>
     </nav>
     <a class="btn btn-red" href="https://thebogeyclub.golfbooking.ca/calendar.php" data-tt-cta="header-book-golf">Book a bay</a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="tt-mnav">Menu</button>
@@ -1020,7 +1053,7 @@ body:has(.tt-one) { margin: 0; overflow-x: clip; }
     <a class="mlink" href="https://thebogeyclub.com/leagues-and-events/">Leagues &amp; events</a>
     <a class="mlink" href="https://thebogeyclub.com/meet-our-pro/">Private lessons</a>
     <a class="mlink" href="https://shop.thebogeyclub.com/">Shop</a>
-    <a class="mlink" href="#tt-lg-form" data-tt-focus="#tt-lg-form">Contact</a>
+    <a class="mlink" href="https://thebogeyclub.com/#visit">Contact</a>
     <a class="mlink" href="https://thebogeyclub.com/faqs/" data-tt-drawer="tt-faq" aria-haspopup="dialog" aria-controls="tt-faq">FAQs</a>
     <div class="macts">
       <a class="btn btn-red" href="https://thebogeyclub.golfbooking.ca/calendar.php">Book a bay</a>
@@ -1041,7 +1074,7 @@ body:has(.tt-one) { margin: 0; overflow-x: clip; }
      the current page and the homepage: Men's Night every Tuesday (Golf Genius),
      The Bogey Cup (4 rounds / 4 weeks, Stableford, weekly skins and closest to
      the pin, new tournaments monthly), The Bogey Club Classic (outdoor, one
-     round), TaylorMade custom fitting. Winter events (Bogey Cups, scrambles, match
+     round). Winter events (Bogey Cups, scrambles, match
      play, Member Member) come from the club's winter schedule flyer; prices from the owner.
      ===================================================================== -->
 <div class="tt" id="tt-leagues">
@@ -1053,79 +1086,72 @@ body:has(.tt-one) { margin: 0; overflow-x: clip; }
     <p class="data">Golf leagues &amp; tournaments · Newmarket, ON</p>
     <h1 id="tt-lg-h1" class="lg-hero-h"><span>Leagues</span> <span>&amp; Events</span></h1>
     <p class="lede">Weekly league nights, Bogey Cups, scrambles, match play and a season finale, played on our Golfzon simulators with the bar a few steps away.</p>
-    <div class="acts"><a class="btn btn-red" href="#register" data-tt-cta="leagues-hero-register">Register for an event</a></div>
+    <div class="acts">
+      <a class="btn btn-red" href="#register" data-tt-cta="leagues-hero-register">Register for an event</a>
+      <a class="btn btn-line" href="#mens-night" data-tt-cta="leagues-hero-mens-night">Men's Night</a>
+    </div>
   </div>
   <div class="lg-ticker" aria-hidden="true">
     <ul><li>Men's Night · Tuesdays 7 PM</li><li>Bogey Cups</li><li>Weekly prizes</li><li>Player of the Year</li><li>Bogey Club Classic · Annual</li><li>32 roster spots</li><li>Scrambles</li><li>Match play</li><li>Member Member · May 1</li></ul><ul><li>Men's Night · Tuesdays 7 PM</li><li>Bogey Cups</li><li>Weekly prizes</li><li>Player of the Year</li><li>Bogey Club Classic · Annual</li><li>32 roster spots</li><li>Scrambles</li><li>Match play</li><li>Member Member · May 1</li></ul>
   </div>
 </header>
 
-<!-- 1. MEN'S NIGHT: the first section under the page header -->
-<section class="ls-pro lg-first" aria-labelledby="tt-lg-mn-h">
-  <div class="ls-portrait">
-    <img src="https://thebogeyclub.com/wp-content/uploads/2026/11/Sim-People-opt.webp" decoding="async" alt="Golfers playing Men's Night on the Golfzon simulators at The Bogey Club in Newmarket">
-    <p class="ls-tag"><span class="data">Tuesdays · Nov 3 to Apr 27</span>Men's Night '26–'27<small>The Bogey Club indoor golf league</small></p>
+<!-- 1. THIS WINTER AT A GLANCE: one tile per event; each opens its row in the register list below -->
+<section class="gl-sec" aria-labelledby="tt-gl-h">
+  <div class="lg-head">
+    <p class="data">Winter season · Nov 2026 to May 2027</p>
+    <h2 id="tt-gl-h" class="h-l">This winter at the club.</h2>
   </div>
-  <div class="ls-pro-copy">
-    <p class="data">Now registering</p>
-    <h2 id="tt-lg-mn-h" class="ls-name">Men's Night '26–'27 <span>Tuesdays, November 3 to April 27</span></h2>
-    <p class="lede">24 weeks. Two seasons. One Player of the Year.</p>
-    <p>A 24-week indoor golf league on our Golfzon simulators: a different format every week, weekly prizes, two season titles and a Player of the Year race.</p>
-    <div class="acts">
-      <a class="btn btn-red" href="https://www.golfgenius.com/register?league_id=13156352750042251586" target="_blank" rel="noopener" data-tt-cta="leagues-hero-mens-night">Register on Golf Genius</a>
-      <a class="btn btn-line dark" href="#mens-night" data-tt-cta="leagues-hero-details">Season details</a>
-    </div>
-    <dl class="ls-stats">
-      <div><dt>Tee time</dt><dd>7 PM</dd></div>
-      <div><dt>Season</dt><dd>24 weeks</dd></div>
-      <div><dt>Roster</dt><dd>32 spots</dd></div>
-    </dl>
-  </div>
+  <ul class="gl-grid">
+    <li><a class="gl-tile" href="#mens-night" data-tt-cta="leagues-glance-mens-night"><span class="data">Weekly league</span><b>Men's Night</b><span class="gl-when">Tuesdays · Season 2 starts Feb&nbsp;9</span><span class="gl-tag">32 roster spots</span></a></li>
+    <li><a class="gl-tile on" href="#scrambles" data-tt-cta="leagues-glance-scrambles"><span class="data">Teams</span><b>Scrambles</b><span class="gl-when">2-Man · Dec 28 – Jan 8</span><span class="gl-tag">Registration open</span></a></li>
+    <li><a class="gl-tile" href="#bogey-cups" data-tt-cta="leagues-glance-cups"><span class="data">Individual</span><b>Bogey Cups</b><span class="gl-when">Cup #2 · Jan 4 – Jan 31</span><span class="gl-tag">4 rounds, 4 weeks</span></a></li>
+    <li><a class="gl-tile" href="#match-play-singles" data-tt-cta="leagues-glance-match-play"><span class="data">Bracket</span><b>Match Play</b><span class="gl-when">Singles &amp; 2-Man Best Ball</span><span class="gl-tag">Sign up by Jan 10</span></a></li>
+    <li><a class="gl-tile" href="#member-member" data-tt-cta="leagues-glance-member"><span class="data">Season finale</span><b>Member Member</b><span class="gl-when">Saturday May 1</span><span class="gl-tag">8 teams of 2</span></a></li>
+  </ul>
 </section>
 
-<!-- 1b. MEN'S NIGHT '26–'27: season details (from the club's flyer) -->
-<section class="mn" id="mens-night" aria-labelledby="tt-mn-h">
-  <div class="mn-grid">
-    <div class="mn-copy">
-      <p class="data">The Bogey Club indoor golf league</p>
-      <h2 id="tt-mn-h" class="mn-title">Men's Night <span>'26–'27</span></h2>
-      <p class="mn-tag">24 weeks. Two seasons. One Player of the Year.</p>
-      <dl class="mn-rows">
-        <div><dt>When</dt><dd>Tuesdays, November 3, 2026 to April 27, 2027</dd></div>
-        <div><dt>Tee time</dt><dd>7 PM every week. Can't make it? Play any time that Tuesday to get your score in.</dd></div>
-        <div><dt>Format</dt><dd>A different format every week, with weekly prizes</dd></div>
-        <div><dt>Titles</dt><dd>Two season champions and a Player of the Year</dd></div>
-      </dl>
-    </div>
-    <div class="mn-side">
-      <ul class="mn-prices" aria-label="Men's Night pricing">
-        <li><b>$999</b><span>One season</span></li>
-        <li class="best"><b>$1,799</b><span>Both seasons</span><em>Save $199</em></li>
-        <li><b>Weekly</b><span>Pay as you go</span></li>
-      </ul>
-      <div class="mn-roster">
-        <span class="mn-32" aria-hidden="true">32</span>
-        <p><b>Only 32 official roster spots</b>First 32 to register are on the roster. After that, you join the waitlist.</p>
-      </div>
-    </div>
-  </div>
-  <div class="mn-cta">
-    <p>32 roster spots. Don't miss yours.</p>
-    <a class="btn btn-red" href="https://www.golfgenius.com/register?league_id=13156352750042251586" target="_blank" rel="noopener" data-tt-cta="leagues-mn-register">Register on Golf Genius</a>
-  </div>
-</section>
-
-<!-- 2. WINTER EVENTS: one row per event; click a row to open its details and registration form.
+<!-- 2. REGISTER: Men's Night (Golf Genius) + the winter events: one row per event; click a row to open its details and registration form.
      Each form slot (EV:key) gets that event's WPForms shortcode from EVENT_FORMS in build.sh,
      or a "call or email to sign up" note until the form exists. -->
 <section class="ev-sec" id="register" aria-labelledby="tt-ev-h">
   <div class="lg-head">
-    <p class="data">Winter season · Nov 2026 to May 2027</p>
+    <p class="data">Sign up online</p>
     <h2 id="tt-ev-h" class="h-l">Register for an event.</h2>
     <p class="lede">Tap an event to see the dates and format, then sign up and pay right here.</p>
   </div>
 
   <div class="ev-list">
+
+    <details class="ev" id="mens-night" name="tt-ev">
+      <summary>
+        <span class="ev-t"><span class="data">Weekly league · Tuesdays</span><span class="ev-name">Men's Night '26–'27</span></span>
+        <span class="ev-when">Season 2: Feb 9 – Apr 27</span>
+        <span class="ev-tag open">Registering</span>
+        <span class="ev-x" aria-hidden="true"></span>
+      </summary>
+      <div class="ev-body">
+        <div class="ev-info">
+          <p>A 24-week indoor golf league on our Golfzon simulators: a different format every week, weekly prizes, two season titles and a Player of the Year race. Tee time is 7 PM. Can't make it? Play any time that Tuesday to get your score in.</p>
+          <ul class="lg-facts"><li>24 weeks</li><li>Weekly prizes</li><li>Player of the Year</li></ul>
+          <dl class="ev-rows">
+            <div><dt>Season 1</dt><dd>Nov 3 – Feb 2 <em>In play</em></dd></div>
+            <div class="on"><dt>Season 2</dt><dd>Feb 9 – Apr 27</dd></div>
+            <div><dt>Tee time</dt><dd>Tuesdays, 7 PM</dd></div>
+          </dl>
+        </div>
+        <div class="ev-form ls-form ev-mn">
+          <p class="ev-form-h">Men's Night pricing</p>
+          <ul class="mn-prices" aria-label="Men's Night pricing">
+            <li><b>$999</b><span>One season</span></li>
+            <li class="best"><b>$1,799</b><span>Both seasons</span><em>Save $199</em></li>
+            <li><b>Weekly</b><span>Pay as you go</span></li>
+          </ul>
+          <p class="ev-mn-note"><b>Only 32 official roster spots.</b> The first 32 to register are on the roster. After that, you join the waitlist.</p>
+          <a class="btn btn-white" href="https://www.golfgenius.com/register?league_id=13156352750042251586" target="_blank" rel="noopener" data-tt-cta="leagues-mn-register">Register on Golf Genius</a>
+        </div>
+      </div>
+    </details>
 
     <details class="ev" id="scrambles" name="tt-ev">
       <summary>
@@ -1247,18 +1273,17 @@ body:has(.tt-one) { margin: 0; overflow-x: clip; }
     </details>
 
   </div>
-  <p class="ev-note">Men's Night registers on <a href="https://www.golfgenius.com/register?league_id=13156352750042251586" target="_blank" rel="noopener" data-tt-cta="leagues-ev-mens-night">Golf Genius</a>. All dates, formats and events are subject to change.</p>
+  <p class="ev-note">Questions? Call <a href="tel:+19052354653" data-tt-cta="leagues-ev-call">(905) 235-4653</a> or email <a href="mailto:golf@thebogeyclub.com?subject=Leagues%20and%20events" data-tt-mail>golf@thebogeyclub.com</a>. All dates, formats and events are subject to change.</p>
 </section>
 
-<!-- 3. ONCE A YEAR: the Classic -->
-<section class="lg-on" id="whats-on" aria-label="The Bogey Club Classic">
-
+<!-- 3. ONCE A YEAR: the Classic (outdoors) -->
+<section class="lg-on" id="whats-on" aria-labelledby="tt-cl-h">
 
   <article class="lg-row">
     <figure class="lg-photo"><img src="https://thebogeyclub.com/wp-content/uploads/2026/11/4D9A2760-opt.webp" loading="lazy" decoding="async" alt="Four friends in golf gear at The Bogey Club Classic, with the clubhouse behind them"><figcaption class="data">Annual</figcaption></figure>
     <div class="lg-copy">
       <p class="data">Once a year, outdoors</p>
-      <h3 class="h-l">The Bogey Club Classic</h3>
+      <h2 id="tt-cl-h" class="h-l">The Bogey Club Classic</h2>
       <p>Our annual outdoor tournament. One round on real grass with the whole club, and the 2026 edition is in the books.</p>
       <ul class="lg-facts"><li>Outdoor</li><li>One round</li><li>Annual</li></ul>
       <div class="acts"><a class="btn btn-red" href="https://thebogeyclub.com/the-bogey-club-classic-2026/" data-tt-cta="leagues-classic">See the 2026 Classic</a></div>
@@ -1266,49 +1291,8 @@ body:has(.tt-one) { margin: 0; overflow-x: clip; }
   </article>
 </section>
 
-<!-- 3b. MORE AT THE CLUB -->
-<section class="lg-more" aria-labelledby="tt-lg-more-h">
-  <div class="lg-head">
-    <p class="data">More at the club</p>
-    <h2 id="tt-lg-more-h" class="h-l">More at the club.</h2>
-  </div>
-  <ul class="lg-cards">
-    <li>
-      <p class="data">Your group</p>
-      <h3 class="h-m">Your own tournament</h3>
-      <p>Running a company, charity or buddies' tournament? We'll set up the bays, the format and the bar.</p>
-      <a class="lg-link" href="https://thebogeyclub.com/private-events/" data-tt-cta="leagues-own-tournament">Plan it with us</a>
-    </li>
-    <li>
-      <p class="data">Equipment</p>
-      <h3 class="h-m">TaylorMade custom fitting</h3>
-      <p>Get fitted for TaylorMade clubs at our custom fitting events, with every swing measured on the simulators.</p>
-      <a class="lg-link" href="#tt-lg-form" data-tt-focus="#tt-lg-form" data-tt-topic="Leagues" data-tt-cta="leagues-fitting">Ask about dates</a>
-    </li>
-  </ul>
-</section>
 
-<!-- 4. CONTACT: the club's contact form (the homepage "Send us a message" form); the build drops its shortcode into the form slot -->
-<section class="ls-book" id="contact" aria-labelledby="tt-lg-contact-h">
-  <div class="ls-book-card">
-    <div class="ls-book-copy">
-      <p class="data">Golf leagues in Newmarket</p>
-      <h2 id="tt-lg-contact-h" class="h-l">Get on the scorecard.</h2>
-      <p class="lede">Questions about a league, the next Bogey Cup or an event? Send us a message and we'll get back to you.</p>
-      <dl class="ls-book-info">
-        <div><dt>Rather call?</dt><dd><a href="tel:+19052354653" data-tt-cta="leagues-contact-call">(905) 235-4653</a></dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:golf@thebogeyclub.com?subject=Leagues%20and%20events" data-tt-mail>golf@thebogeyclub.com</a></dd></div>
-        <div><dt>Where</dt><dd>17705 Leslie Street, Unit 5, Newmarket</dd></div>
-        <div><dt>Practise first?</dt><dd><a href="https://thebogeyclub.golfbooking.ca/calendar.php" data-tt-cta="leagues-book-bay">Book a bay</a></dd></div>
-      </dl>
-    </div>
-    <div class="ls-form" id="tt-lg-form">
-      <div class="cform-slot">[wpforms id="3352" title="false" description="false"]</div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. FAQ (compact, all closed): built from src/leagues-faq.json, which also feeds the FAQPage schema -->
+<!-- 4. FAQ (compact, all closed): built from src/leagues-faq.json, which also feeds the FAQPage schema -->
 <section class="ls-faq" aria-labelledby="tt-faq-h">
   <div class="ls-faq-in">
     <h2 id="tt-faq-h" class="ls-faq-t"><span class="data">FAQ</span>Golf leagues in Newmarket</h2>
@@ -2277,6 +2261,11 @@ body:has(.tt-one) { margin: 0; overflow-x: clip; }
         setTimeout(function () { show(d); }, 30);
         try { if (typeof window.gtag === "function") window.gtag("event", "league_event_open", { event_id: d.id }); } catch (e) {}
       });
+    });
+    // Links to a row on the same page (the "This winter" tiles) open it even when the URL hash is already that row
+    [].slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function (a) {
+      var t = document.getElementById(a.getAttribute("href").slice(1));
+      if (t && t.classList.contains("ev")) a.addEventListener("click", function () { t.open = true; });
     });
     var fromHash = function () {
       var d = location.hash && document.getElementById(location.hash.slice(1));

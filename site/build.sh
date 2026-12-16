@@ -496,14 +496,7 @@ build_page('LEAGUES', 'LEAGUES & EVENTS', leagues, [
   faq_schema(_lg_faq, _LP)],
   solo_dock('#register', 'Register for an event', 'Scrambles, cups, match play', 'dock-leagues'),
   'Indoor Golf Leagues in Newmarket | The Bogey Club',
-  contact='#tt-lg-form', slots=_ev_slots,
-  form=('3352', 'tt-lg-form', '<div class="wpforms-container wpforms-container-full"><form class="wpforms-form" onsubmit="return false"><div class="wpforms-field-container">'
-    + _mock('Name <span class="wpforms-required-label">*</span>', '<input type="text">', 'wpforms-one-half wpforms-first')
-    + _mock('Email <span class="wpforms-required-label">*</span>', '<input type="email">', 'wpforms-one-half')
-    + _mock('Phone', '<input type="tel">', 'wpforms-one-half wpforms-first')
-    + _mock('About', '<select><option>General question</option><option>Golf booking</option><option>Karaoke</option><option>Private event</option><option>Leagues &amp; lessons</option><option>Sponsorship</option></select>', 'wpforms-one-half')
-    + _mock('Message <span class="wpforms-required-label">*</span>', '<textarea></textarea>')
-    + '</div><div class="wpforms-submit-container"><button type="submit" class="wpforms-submit">Send message</button></div></form></div>'))
+  slots=_ev_slots)
 
 # Private events (/private-events/) ----------------------------------------------
 _PE = 'https://thebogeyclub.com/private-events/'

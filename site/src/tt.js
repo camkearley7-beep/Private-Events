@@ -496,6 +496,11 @@
         try { if (typeof window.gtag === "function") window.gtag("event", "league_event_open", { event_id: d.id }); } catch (e) {}
       });
     });
+    // Links to a row on the same page (the "This winter" tiles) open it even when the URL hash is already that row
+    [].slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function (a) {
+      var t = document.getElementById(a.getAttribute("href").slice(1));
+      if (t && t.classList.contains("ev")) a.addEventListener("click", function () { t.open = true; });
+    });
     var fromHash = function () {
       var d = location.hash && document.getElementById(location.hash.slice(1));
       if (d && d.classList.contains("ev")) { if (d.open) show(d); else d.open = true; }
