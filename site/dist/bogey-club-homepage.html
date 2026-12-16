@@ -299,6 +299,21 @@ html.tt-js .tt .cform-nojs, .tt .cform-card.has-wpf .cform-nojs { display: none;
 .tt .cform-slot .wpforms-field-container { display: flex; flex-wrap: wrap; column-gap: 16px; }
 .tt .cform-slot .wpforms-field { box-sizing: border-box !important; width: 100% !important; float: none !important; margin-left: 0 !important; clear: none !important; }
 @media (min-width: 861px) { .tt .cform-slot .wpforms-field.wpforms-one-half { width: calc(50% - 8px) !important; } }
+/* WPForms Layout fields (columns): no double gaps, fields fill their column */
+.tt .cform-slot .wpforms-field-layout { padding: 0 !important; }
+.tt .cform-slot .wpforms-layout-row { display: flex; gap: 16px; margin: 0 !important; }
+.tt .cform-slot .wpforms-layout-column { flex: 1 1 0; min-width: 0; width: auto !important; padding: 0 !important; margin: 0 !important; }
+.tt .cform-slot .wpforms-layout-column .wpforms-field { width: 100% !important; }
+@media (max-width: 860px) { .tt .cform-slot .wpforms-layout-row { flex-direction: column; gap: 0; } }
+/* Payment lines as a tidy order summary: name left, price right */
+.tt .cform-slot .wpforms-field-payment-single, .tt .cform-slot .wpforms-field-payment-total { display: grid !important; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 16px; padding: 14px 0 !important; border-top: 1px solid var(--line); }
+.tt .cform-slot .wpforms-field-payment-single .wpforms-field-label, .tt .cform-slot .wpforms-field-payment-total .wpforms-field-label { margin: 0 !important; font-size: 16px !important; }
+.tt .cform-slot .wpforms-single-item-price { font-size: 0 !important; width: auto !important; max-width: none !important; margin: 0 !important; }
+.tt .cform-slot .wpforms-single-item-price .wpforms-price { font: 600 16px/1.4 var(--font) !important; color: var(--pine) !important; }
+.tt .cform-slot .wpforms-field-payment-single .wpforms-field-description { grid-column: 1 / -1; margin: 4px 0 0 !important; font-size: 14px !important; }
+.tt .cform-slot .wpforms-field-payment-total { border-bottom: 1px solid var(--line); margin-bottom: 20px !important; }
+.tt .cform-slot .wpforms-field-payment-total .wpforms-field-label { font-weight: 700 !important; }
+.tt .cform-slot .wpforms-payment-total { font: 700 20px/1.3 var(--font) !important; color: var(--green) !important; }
 .tt .cform-sub { color: var(--soft); font-size: 16px; margin-top: -6px; }
 .tt .crow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .tt .cfield { display: grid; gap: 6px; }
