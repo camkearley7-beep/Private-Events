@@ -24,7 +24,7 @@ The rules we settled on:
 | Event | Row on Leagues page | Who registers | Spots | Closes | Price | Status |
 |---|---|---|---|---|---|---|
 | Men's Night Season 2 (Feb 9 – Apr 27) | None (Golf Genius link) | Player | See note | Feb 8 | Set in Golf Genius | Already online |
-| **2-Man Scramble** (Dec 28 – Jan 8) | `#scrambles` | Captain + partner | No limit | Jan 6, 11:59 pm | **$160 + 13% HST per team ($180.80)** (tournament entry + $50 cash pot; staff book a 1.5-hour round) | **Live: WPForms form 3588** (tested Dec 15) |
+| **2-Man Scramble** (Dec 28 – Jan 8) | `#scrambles` | Captain + partner | No limit | Jan 6, 11:59 pm | **$160 + 13% HST per team ($180.80); $20 deposit online, $160.80 at the club** (tournament entry + $50 cash pot; staff book a 1.5-hour round) | **Live: WPForms form 3588** (tested Dec 15) |
 | 4-Man Scramble (Feb 5 – 14) | `#scrambles` | Captain + 3 | No limit | Feb 3 | Needed | Later |
 | 2-Man Scramble (Mar 19 – 28) | `#scrambles` | Captain + partner | No limit | Mar 17 | $160 per team? | Later |
 | Bogey Cups #2–#4 | `#bogey-cups` | Player, picks one or more cups | No limit | Day before each cup | Needed | Later |
@@ -83,8 +83,7 @@ If the import fails or something is missing, build it by hand:
 | 4b | Single Line Text | Partner's handicap index | Required. Placeholder: `e.g. 12.4, or None` |
 | 5 | Email | Partner's email | Required |
 | 6 | Single Line Text | When would you like to play? | Required. Placeholder: `e.g. Sat Jan 2, around 2 pm`. Description: `Any day from Dec 28 to Jan 8. We'll email you to confirm your tee time.` |
-| 7 | Single Item (Payment Fields) | 2-Man Scramble entry (team of two) | Item Price: `160.00`. Item type: Pre-defined |
-| 7b | Single Item (Payment Fields) | HST (13%) | Item Price: `20.80`. Item type: Pre-defined. Put it right after the entry, above Total |
+| 7 | Single Item (Payment Fields) | Deposit to hold your spot | Item Price: `20.00`. Item type: Pre-defined. Description: `Pay $20 now to lock in your team. It comes off your final total ($160 + HST per team) and you pay the rest at the club when you play.` |
 | 8 | Total (Payment Fields) | Total | |
 | 9 | Stripe Credit Card (Payment Fields) | Card | Required |
 
@@ -119,10 +118,11 @@ Partner's email stays full width.
   count starts fresh, then update the price, dates, HST, emails and Form
   Locker dates on the copy and send Claude the new form number.
 
-**HST:** prices are shown as "+ HST" and 13% HST is charged on top, as its own
-"HST (13%)" line in the form (fixed amount, since the entry price is fixed).
-For a new event price, set the HST line to 13% of it. Ask your accountant
-whether HST applies to the cash-pot portion.
+**Deposit (from Dec 17):** the scramble form takes a **$20 deposit** per team
+to hold the spot, with no HST line. The full price stays $160 + HST per team
+($180.80); staff take the rest, **$160.80**, at the bar (Lightspeed) when the
+team plays, after taking off the $20 deposit. Ask your accountant how to
+record HST on the deposit.
 
 ### Settings → Notifications
 
@@ -170,7 +170,7 @@ to sign up."
    addresses and the test card.
 2. Check: both emails arrive, the staff email arrives, the entry shows in
    **WPForms → Entries**, and the payment shows in **WPForms → Payments**.
-3. Delete the test entry, turn Test Mode off, and do one real $180.80
+3. Delete the test entry, turn Test Mode off, and do one real $20
    registration if you want to be sure live payments work (refund it in Stripe).
 
 ## 6. Staff routine

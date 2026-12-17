@@ -86,25 +86,16 @@
       "7": {
         "id": "7",
         "type": "payment-single",
-        "label": "2-Man Scramble entry (team of two)",
-        "description": "Includes tournament entry and $50 into the cash pot.",
-        "price": "160.00",
-        "format": "single",
-        "css": ""
-      },
-      "10": {
-        "id": "10",
-        "type": "payment-single",
-        "label": "HST (13%)",
-        "description": "",
-        "price": "20.80",
+        "label": "Deposit to hold your spot",
+        "description": "Pay $20 now to lock in your team. It comes off your final total ($160 + HST per team) and you pay the rest at the club when you play.",
+        "price": "20.00",
         "format": "single",
         "css": ""
       },
       "8": {
         "id": "8",
         "type": "payment-total",
-        "label": "Total",
+        "label": "Total due today",
         "description": "",
         "css": ""
       },
